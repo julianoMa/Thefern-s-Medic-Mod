@@ -8,6 +8,17 @@ MEDIC.Langues.fr = {
     flumazenil = "Flumazénil",
   },
   ui = {
+    -- QTE et menu flottant
+    qte_c = "Cliquez les cibles avant qu'elles disparaissent", qte_j = "Cliquez quand le trait est dans le vert",
+    qte_m = "Maintenez le clic, relâchez dans le vert", qte_prepare = "Préparation...", qte_rate_court = "Raté ! On recommence",
+    qte_rate = "Raté : encore %d essai(s)", qte_echec = "Geste raté : %s",
+    qte_rythme_r = "Cliquez en rythme (100 à 120 / min)", qte_rythme_v = "Une insufflation (clic) toutes les 6 s",
+    qte_rythme_h = "Maintenez le clic pour comprimer", qte_qualite = "Efficacité %d %%",
+    qte_attendre = "Attendez %d s", qte_insuffler = "Insufflez !",
+    flot_aide = "Cliquez une partie du corps pour ses gestes", flot_bilan = "Bilan ABCDE", flot_global = "Gestes corps entier",
+    flot_medocs = "Médicaments", flot_moniteur = "Moniteur et défibrillateur", flot_echo = "Échographie",
+    flot_dossier = "Dossier complet", flot_ecran = "Afficher l'écran scope / défib",
+    flot_retour = "Clic droit : retour", flot_fermer_aide = "Clic droit ou Échap : fermer",
     -- interface épurée
     en_cours = "En cours : %s", pret = "Prêt : aucune action en cours", annuler = "Annuler",
     examiner_zone = "Examiner : %s", examiner_zone_choisir = "Examiner une zone (cliquez la silhouette)",

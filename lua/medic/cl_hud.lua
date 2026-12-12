@@ -13,7 +13,7 @@ hook.Add("HUDPaint", "MEDIC_HUD", function()
 
   -- action en cours
   local fin = ply:GetNWFloat("MedicActFin", 0)
-  if fin > now then
+  if fin > now and ply:GetNWString("MedicActTypes", "") == "" then
     local debut = ply:GetNWFloat("MedicActDebut", now)
     local f = math.Clamp((now - debut) / math.max(fin - debut, 0.01), 0, 1)
     local bw, bh = 360, 26
@@ -61,7 +61,7 @@ hook.Add("HUDPaint", "MEDIC_HUD", function()
 
   -- aide de visée
   local wep = ply:GetActiveWeapon()
-  if IsValid(wep) and MEDIC.Config.CapacitesArmes[wep:GetClass()] and not IsValid(MEDIC.Menu) then
+  if IsValid(wep) and MEDIC.Config.CapacitesArmes[wep:GetClass()] and not IsValid(MEDIC.Menu) and not MEDIC.Flot then
     local tr = ply:GetEyeTrace()
     local e = tr.Entity
     local pat = MEDIC.PatientDe(e)

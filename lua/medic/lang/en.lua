@@ -64,6 +64,17 @@ MEDIC.Langues.en = {
     etomidate = "Etomidate", suxamethonium = "Suxamethonium", flumazenil = "Flumazenil",
   },
   ui = {
+    -- QTE and floating menu
+    qte_c = "Click the targets before they vanish", qte_j = "Click when the needle is in the green",
+    qte_m = "Hold the click, release in the green", qte_prepare = "Getting ready...", qte_rate_court = "Missed! Try again",
+    qte_rate = "Missed: %d attempt(s) left", qte_echec = "Procedure failed: %s",
+    qte_rythme_r = "Click in rhythm (100 to 120 / min)", qte_rythme_v = "One breath (click) every 6 s",
+    qte_rythme_h = "Hold the click to compress", qte_qualite = "Efficiency %d %%",
+    qte_attendre = "Wait %d s", qte_insuffler = "Breathe!",
+    flot_aide = "Click a body part to see its procedures", flot_bilan = "ABCDE assessment", flot_global = "Whole-body procedures",
+    flot_medocs = "Drugs", flot_moniteur = "Monitor and defibrillator", flot_echo = "Ultrasound",
+    flot_dossier = "Full record", flot_ecran = "Show monitor / defib screen",
+    flot_retour = "Right click: back", flot_fermer_aide = "Right click or Esc: close",
     -- clean interface
     en_cours = "In progress: %s", pret = "Ready: no action in progress", annuler = "Cancel",
     examiner_zone = "Examine: %s", examiner_zone_choisir = "Examine a zone (click the body)",

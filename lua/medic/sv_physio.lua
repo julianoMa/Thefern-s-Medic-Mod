@@ -30,7 +30,7 @@ end
 function MEDIC.TxEnVigueur(P, inst)
   local set = {}
   for _, d in pairs(P.dispositifs) do if correspond(d, inst) then set[d.tx] = true end end
-  for _, c in pairs(P.continus) do if correspond(c, inst) then set[c.tx] = true end end
+  for _, c in pairs(P.continus) do if correspond(c, inst) and (c.qualite or 1) >= 0.35 then set[c.tx] = true end end
   for id in pairs(P.medocActifs or {}) do set[id] = true end
   return set
 end
@@ -140,7 +140,7 @@ function MEDIC.TickPatient(ply, P, dt)
   ------------------------------------------------------------------ Ventilation / voies aériennes
   local intube = MEDIC.ADispositif(P, "iot") or MEDIC.ADispositif(P, "cricothyroidotomie")
   local bavu = false
-  for _, c in pairs(P.continus) do if c.tx == "bavu" then bavu = true end end
+  for _, c in pairs(P.continus) do if c.tx == "bavu" and (c.qualite or 1) >= 0.35 then bavu = true end end
   P.ventile = (intube ~= nil) or bavu
   P.intube = intube ~= nil
 

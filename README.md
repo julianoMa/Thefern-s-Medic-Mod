@@ -29,8 +29,10 @@ Uniquement le système de soin : pas de véhicules, pas de grades, pas de rôles
    Le mannequin est aussi dans le menu Q > Entités > *Medic Mod* > *Mannequin de test*.
 5. Visez le mannequin et blessez-le : choisissez une blessure (zone, côté) et **Infliger**, ou un type de
    dégât et **Simuler le dégât**, ou tirez-lui simplement dessus avec une arme.
-6. Avec le sac en main, **clic gauche sur le mannequin** : la fiche s'ouvre (bilan, gestes, pharmacie,
-   scope / défibrillateur, échographie, journal).
+6. Avec le sac en main, **clic gauche sur le mannequin** : le menu flottant s'ouvre sur le patient.
+   Des points apparaissent sur son corps : cliquez une zone pour voir ses gestes. Le menu à côté donne le
+   bilan ABCDE, les gestes globaux, les médicaments, le moniteur / défibrillateur, l'échographie et le
+   dossier complet. Clic droit : retour. Échap : fermer.
    Autre façon : viser le patient et taper `medic_fiche` dans la console (ou `bind f medic_fiche`).
 7. Pour l'imagerie d'hôpital, posez une *Radiographie*, un *Scanner*, une *IRM* ou un *Bloc opératoire*
    (menu Q > Entités > Medic Mod) à côté du mannequin, puis appuyez sur Utiliser (E) sur l'appareil.
@@ -68,6 +70,20 @@ défibrillateur DAE (analyse, choc recommandé ou non) ou manuel (énergie, char
 cardioversion), adrénaline toutes les 4 min, amiodarone après le 3e choc. Les causes réversibles (4H-4T)
 non traitées empêchent presque toute reprise : il faut exsuffler le pneumothorax, ponctionner la
 tamponnade, remplir le patient...
+
+### Interaction : menu flottant et QTE
+- Le menu s'affiche **sur le patient** : chaque zone du corps est un point cliquable posé sur le modèle
+  (les saignements pulsent en rouge, les dispositifs posés sont des marques jaunes).
+- **Chaque action est un petit QTE** à la souris au lieu d'une simple attente :
+  - *cible* : cliquer les points avant qu'ils ne disparaissent (pansements, examens, matériel) ;
+  - *jauge* : cliquer quand l'aiguille passe dans le vert (piquer une veine, intuber, exsuffler) ;
+  - *maintenir* : garder le clic et relâcher dans le vert (serrer un garrot, pousser une seringue IV).
+  Trois ratés et le geste échoue. Un bouton **Annuler** reste toujours visible.
+- **Gestes continus au rythme** : MCE en cliquant à 100-120/min, BAVU une insufflation toutes les 6 s,
+  compression manuelle en maintenant le clic. L'efficacité (affichée) change vraiment la perfusion du
+  massage, la souffrance cérébrale et les chances de RACS.
+- Réglages : `QTE`, `QTEPartAttente`, `QTEDifficulte`, `QTEEchecsMax`, `QTERythme` dans `sh_config.lua`
+  (`QTE = false` remet l'ancienne barre d'attente).
 
 ### Soins (fiche d'intervention)
 - **Bilan** ABCDE : conscience (AVPU, Glasgow), voies aériennes, ventilation (FR, auscultation),

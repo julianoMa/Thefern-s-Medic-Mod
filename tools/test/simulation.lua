@@ -163,9 +163,31 @@ end
 -- chargement
 dofile(RACINE .. "lua/autorun/sh_medic_chargement.lua")
 
+-- Joueur automatique des QTE : réussit chaque épreuve 0,5 s après son ouverture,
+-- et envoie un rythme parfait pendant les gestes continus
+local QTEAuto = true
+local function joueurQTE()
+  if not QTEAuto then return end
+  for _, ply in ipairs(player.GetAll()) do
+    local A = ply.MedicAction
+    if A and A.types and now >= A.pret + 0.5 then
+      net.ReadUInt = function() return 1 end
+      net.ReadBool = function() return true end
+      recv.MEDIC_QTE(0, ply)
+    end
+    if ply.MedicContinu and (ply.qteT or 0) + 1 <= now then
+      ply.qteT = now
+      local seq, k = { 2, 100 }, 0
+      net.ReadUInt = function() k = k + 1 return seq[k] end
+      recv.MEDIC_QTE(0, ply)
+    end
+  end
+end
+
 local function avancer(sec)
   for _ = 1, sec * 4 do
     now = now + 0.25
+    joueurQTE()
     for _, fn in pairs(hooks.Think or {}) do fn() end
     local i = 1
     while i <= #timers do
@@ -369,5 +391,39 @@ avancer(700)
 verifier(not MEDIC.EnVie(m), "le mannequin peut mourir")
 MEDIC.Reinitialiser(m)
 verifier(MEDIC.EnVie(m), "le mannequin peut être réinitialisé")
+
+------------------------------------------------------------------------
+print("\n== Scénario 10 : QTE ratés et rythme du massage")
+local m2 = MEDIC.CreerMannequin(Vector(60, 70, 0), Angle(0, 0, 0), nil)
+QTEAuto = false
+geste(soignant, m2, "garrot", "jambe", "G")
+local A0 = soignant.MedicAction
+verifier(A0 and A0.types == MEDIC.TypesQTE("garrot"), "le garrot démarre une action à QTE (" .. tostring(A0 and A0.types) .. ")")
+for _ = 1, 3 do
+  avancer(3)
+  net.ReadUInt = function() return 1 end
+  net.ReadBool = function() return false end
+  recv.MEDIC_QTE(0, soignant)
+end
+verifier(soignant.MedicAction == nil and not MEDIC.ADispositif(MEDIC.Etat(m2), "garrot"), "3 épreuves ratées : le geste échoue")
+-- succès trop rapide refusé
+geste(soignant, m2, "garrot", "jambe", "G")
+local A1 = soignant.MedicAction
+now = A1.pret + 0.05
+net.ReadUInt = function() return 1 end
+net.ReadBool = function() return true end
+recv.MEDIC_QTE(0, soignant)
+verifier(A1.faites == 0, "une réussite trop rapide est ignorée")
+action(soignant, 6, m2, 6)
+MEDIC.DeclencherACR(m2, "ASYSTOLIE")
+geste(soignant, m2, "mce") avancer(1)
+QTEAuto = true
+avancer(60)
+local sBon = MEDIC.Etat(m2).acr.souffrance
+QTEAuto = false
+avancer(60)
+local sMauvais = MEDIC.Etat(m2).acr.souffrance - sBon
+verifier(sMauvais > (sBon * 2), string.format("massage sans rythme moins efficace (souffrance %.0f vs %.0f sur 60 s)", sMauvais, sBon))
+QTEAuto = true
 print(string.format("\nVérifications : %d, échecs : %d, erreurs Lua : %d", verifs, echecs, ERREURS or 0))
 os.exit((echecs == 0 and (ERREURS or 0) == 0) and 0 or 1)

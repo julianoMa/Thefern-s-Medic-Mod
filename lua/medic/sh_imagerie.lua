@@ -194,7 +194,7 @@ if SERVER then
     end
     if exam == "echo" then
       -- la sonde est tenue : action minutée du soignant
-      MEDIC.Lancer(ply, patient, delai, E.nom, terminer)
+      MEDIC.Lancer(ply, patient, delai, E.nom, terminer, "echo")
     else
       MEDIC.Message(ply, "msg_img_cours", E.nom, math.Round(delai))
       timer.Simple(delai, terminer)

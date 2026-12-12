@@ -117,19 +117,22 @@ function MEDIC.TickACR(ply, P, dt)
   local V = P.vit
   local now = CurTime()
   local mce = MEDIC.MCEActif(P)
+  -- qualité du massage (rythme du soignant, 1 sans QTE)
+  local q = mce and (mce.qualite or 1) or 0
+  if q < 0.2 then mce, q = nil, 0 end
   V.fc = 0
-  V.tas, V.tad = mce and 45 or 0, mce and 15 or 0
-  V.perf = mce and 0.25 or 0
+  V.tas, V.tad = mce and math.Round(20 + 25 * q) or 0, mce and math.Round(5 + 10 * q) or 0
+  V.perf = mce and 0.25 * q or 0
   V.fr = P.ventile and 10 or 0
   V.spo2 = math.max(40, V.spo2 - (P.ventile and 0.1 or 0.8) * dt)
   V.gcs = 3
-  V.etco2 = mce and (P.ventile and math.Rand(13, 20) or 8) or (P.ventile and 4 or 0)
+  V.etco2 = mce and (P.ventile and math.Rand(8, 12) + 8 * q or 4 + 4 * q) or (P.ventile and 4 or 0)
   V.rythme = A.rythme
   if A.rythme == "AESP" then V.fc = math.max(25, 60 - (now - A.t0) / 10) end
 
-  A.souffrance = A.souffrance + (mce and 0.2 or 1) * dt
+  A.souffrance = A.souffrance + (mce and (1 - 0.8 * q) or 1) * dt
   if not P.ventile then A.sans_ventil = A.sans_ventil + dt else A.sans_ventil = math.max(0, A.sans_ventil - dt * 0.5) end
-  if mce then A.mce_cycle = A.mce_cycle + dt end
+  if mce then A.mce_cycle = A.mce_cycle + dt * q end
 
   -- Rythmes non choquables : un tirage par cycle de 2 min
   if now - A.cycle_t >= 120 then

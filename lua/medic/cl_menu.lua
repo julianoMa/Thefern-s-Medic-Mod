@@ -468,7 +468,8 @@ end
 ---------------------------------------------------------------------------
 -- Fenêtre
 ---------------------------------------------------------------------------
-function MEDIC.OuvrirMenu(ent)
+-- Dossier complet (fenêtre). onglet : "examiner", "soigner", "pharma", "scope", "imagerie", "journal"
+function MEDIC.OuvrirDossier(ent, onglet)
   local patient = MEDIC.PatientDe(ent)
   if not IsValid(patient) then return end
   if IsValid(MEDIC.Menu) then MEDIC.Menu:Remove() end
@@ -490,7 +491,10 @@ function MEDIC.OuvrirMenu(ent)
     if f and f.transport then s[#s + 1] = L("transport_par", f.transport) end
     draw.SimpleText(table.concat(s, "  ·  "), "MedicNormal", 16, 42, COUL.gris)
   end
-  fr.OnRemove = function() if MEDIC.Epingle ~= patient then MEDIC.Ouvrir(NULL) end end
+  fr.OnRemove = function()
+    local flot = MEDIC.Flot and MEDIC.Flot.patient == patient
+    if MEDIC.Epingle ~= patient and not flot then MEDIC.Ouvrir(NULL) end
+  end
   fr.Think = function() if not MEDIC.EnVie(patient) then fr:Remove() end end
   local fermer = bouton(fr, L("fermer"), function() fr:Remove() end, 100, 34)
   fermer:SetPos(fr:GetWide() - 112, 12)
@@ -516,12 +520,14 @@ function MEDIC.OuvrirMenu(ent)
   local sheet = vgui.Create("DPropertySheet", fr)
   sheet:SetPos(244, 66) sheet:SetSize(fr:GetWide() - 256, fr:GetTall() - 78)
   sheet:SetFadeTime(0)
-  sheet:AddSheet("  " .. L("onglet_examiner") .. "  ", ongletExaminer(sheet, patient, etat), "icon16/zoom.png")
-  sheet:AddSheet("  " .. L("onglet_soigner") .. "  ", ongletSoigner(sheet, patient, etat), "icon16/bandaid.png")
-  sheet:AddSheet("  " .. L("onglet_pharma") .. "  ", ongletMedicaments(sheet, patient), "icon16/pill.png")
-  sheet:AddSheet("  " .. L("onglet_scope") .. "  ", ongletMoniteur(sheet, patient), "icon16/heart.png")
-  if peut("echo") then sheet:AddSheet("  " .. L("onglet_imagerie") .. "  ", ongletImagerie(sheet, patient), "icon16/image.png") end
-  sheet:AddSheet("  " .. L("onglet_journal") .. "  ", ongletJournal(sheet), "icon16/book.png")
+  local tabs = {}
+  tabs.examiner = sheet:AddSheet("  " .. L("onglet_examiner") .. "  ", ongletExaminer(sheet, patient, etat), "icon16/zoom.png")
+  tabs.soigner = sheet:AddSheet("  " .. L("onglet_soigner") .. "  ", ongletSoigner(sheet, patient, etat), "icon16/bandaid.png")
+  tabs.pharma = sheet:AddSheet("  " .. L("onglet_pharma") .. "  ", ongletMedicaments(sheet, patient), "icon16/pill.png")
+  tabs.scope = sheet:AddSheet("  " .. L("onglet_scope") .. "  ", ongletMoniteur(sheet, patient), "icon16/heart.png")
+  if peut("echo") then tabs.imagerie = sheet:AddSheet("  " .. L("onglet_imagerie") .. "  ", ongletImagerie(sheet, patient), "icon16/image.png") end
+  tabs.journal = sheet:AddSheet("  " .. L("onglet_journal") .. "  ", ongletJournal(sheet), "icon16/book.png")
+  if onglet and tabs[onglet] then sheet:SetActiveTab(tabs[onglet].Tab) end
   for _, it in ipairs(sheet.Items) do
     it.Tab.Paint = function(self, w, h)
       local actif = sheet:GetActiveTab() == self

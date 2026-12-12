@@ -69,6 +69,17 @@ C.AutoSoin = {
   compression_manuelle = true, pansement_compressif = true, garrot = true,
   pansement_hemostatique = true, paracetamol = true,
 }
+-- QTE : chaque action est une suite de petites épreuves à la souris au lieu d'une simple attente.
+-- false = ancienne barre de progression.
+C.QTE = true
+-- Part de la durée du geste qui reste une attente (répartie entre les épreuves). 0 = que des QTE.
+C.QTEPartAttente = 0.3
+-- Vitesse des épreuves (1 = normal, 1.5 = plus dur, 0.7 = plus facile).
+C.QTEDifficulte = 1
+-- Nombre d'épreuves ratées avant que le geste échoue.
+C.QTEEchecsMax = 3
+-- Les gestes continus (MCE, BAVU, compression) sont efficaces selon le rythme du soignant.
+C.QTERythme = true
 -- Durée des gestes (secondes). Non listé = 5 s.
 C.DureeGestes = {
   compression_manuelle = 2, pansement_compressif = 10, pansement_hemostatique = 15, garrot = 8,
