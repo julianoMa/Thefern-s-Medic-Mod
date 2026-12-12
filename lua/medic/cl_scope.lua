@@ -220,6 +220,7 @@ function MEDIC.CreerScope(parent, patient)
   local dernier = RealTime()
   local flash = 0
   local alarmeT = 0
+  local accPx = 0
   pnl.Paint = function(self, w, h)
     local S = MEDIC.Scope[patient]
     local fiche = MEDIC.Fiche
@@ -233,8 +234,10 @@ function MEDIC.CreerScope(parent, patient)
     dernier = now
     local wTr = math.floor(w * 0.68)
     local pxParS = wTr / 6
-    local nPx = math.floor(dt * pxParS + 0.5)
-    if nPx <= 0 then nPx = 0 end
+    -- accumulateur de pixels : à haut FPS, un frame fait moins d'un pixel ; sans lui le tracé n'avançait plus
+    accPx = math.min(accPx + dt * pxParS, wTr)
+    local nPx = math.floor(accPx)
+    accPx = accPx - nPx
     local dtPx = 1 / pxParS
     local t0 = tSim
     tSim = tSim + nPx * dtPx
