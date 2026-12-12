@@ -116,7 +116,7 @@ MEDIC.Langues.fr = {
     -- banc de test
     mannequin_nom = "Mannequin %d", test_menu = "Banc de test", test_cible_info = "Cible : patient visé, sinon vous-même",
     test_aide = "Visez un mannequin ou un joueur avant de cliquer (sinon l'action vous vise vous-même). Le sac s'utilise ensuite au clic gauche sur le patient.",
-    test_creer_mannequin = "Créer un mannequin devant moi", test_sac = "Me donner le sac d'intervention",
+    test_creer_mannequin = "Créer un mannequin devant moi", test_sac = "Me donner le sac d'intervention", test_fiche = "Ouvrir la fiche du patient visé",
     test_titre_blessure = "Blessure à la carte (* = complication)", test_blessure = "Blessure", test_zone = "Zone", test_cote = "Côté",
     test_infliger = "Infliger la blessure", test_titre_degat = "Dégât simulé (tirage réel du moteur)", test_type = "Type",
     test_zone_auto = "Automatique", test_montant = "Dégâts", test_simuler = "Simuler le dégât",

@@ -77,3 +77,17 @@ function MEDIC.Ouvrir(ent)
   net.WriteEntity(ent or NULL)
   net.SendToServer()
 end
+
+net.Receive("MEDIC_OuvrirFiche", function()
+  local e = net.ReadEntity()
+  if IsValid(e) and MEDIC.OuvrirMenu then MEDIC.OuvrirMenu(e) end
+end)
+
+-- Ouvre la fiche du patient visé (ou la sienne) sans passer par le clic : "medic_fiche"
+-- Exemple de touche : bind f "medic_fiche"
+concommand.Add("medic_fiche", function()
+  local ply = LocalPlayer()
+  local tr = util.TraceLine({ start = ply:GetShootPos(), endpos = ply:GetShootPos() + ply:GetAimVector() * (MEDIC.Config.DistanceSoin + 40), filter = ply })
+  local p = MEDIC.PatientDe(tr.Entity)
+  MEDIC.OuvrirMenu(IsValid(p) and tr.Entity or ply)
+end)

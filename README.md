@@ -31,6 +31,7 @@ Uniquement le système de soin : pas de véhicules, pas de grades, pas de rôles
    dégât et **Simuler le dégât**, ou tirez-lui simplement dessus avec une arme.
 6. Avec le sac en main, **clic gauche sur le mannequin** : la fiche s'ouvre (bilan, gestes, pharmacie,
    scope / défibrillateur, échographie, journal).
+   Autre façon : viser le patient et taper `medic_fiche` dans la console (ou `bind f medic_fiche`).
 7. Pour l'imagerie d'hôpital, posez une *Radiographie*, un *Scanner*, une *IRM* ou un *Bloc opératoire*
    (menu Q > Entités > Medic Mod) à côté du mannequin, puis appuyez sur Utiliser (E) sur l'appareil.
 8. Pour ressentir les effets du blessé, ne visez rien et cliquez **Infliger** : la blessure vous vise vous-même.

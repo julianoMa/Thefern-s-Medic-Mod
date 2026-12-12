@@ -22,6 +22,7 @@ local function remplir(p)
   p:Help(L("test_aide"))
   p:Button(L("test_creer_mannequin")).DoClick = function() envoyer(1) end
   p:Button(L("test_sac")).DoClick = function() RunConsoleCommand("gm_giveswep", "weapon_medic_sac") end
+  p:Button(L("test_fiche")).DoClick = function() RunConsoleCommand("medic_fiche") end
 
   -- Blessure à la carte
   p:Help("")

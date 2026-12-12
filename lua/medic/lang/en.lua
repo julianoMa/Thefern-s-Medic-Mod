@@ -157,7 +157,7 @@ MEDIC.Langues.en = {
     aide_prendre = "Left click: treat %s",
     mannequin_nom = "Dummy %d", test_menu = "Test bench", test_cible_info = "Target: aimed patient, otherwise yourself",
     test_aide = "Aim at a dummy or a player before clicking (otherwise the action targets you). Then use the medic bag with left click on the patient.",
-    test_creer_mannequin = "Spawn a dummy in front of me", test_sac = "Give me the medic bag",
+    test_creer_mannequin = "Spawn a dummy in front of me", test_sac = "Give me the medic bag", test_fiche = "Open the aimed patient's chart",
     test_titre_blessure = "Pick an injury (* = complication)", test_blessure = "Injury", test_zone = "Zone", test_cote = "Side",
     test_infliger = "Inflict injury", test_titre_degat = "Simulated damage (real engine roll)", test_type = "Type",
     test_zone_auto = "Automatic", test_montant = "Damage", test_simuler = "Simulate damage",

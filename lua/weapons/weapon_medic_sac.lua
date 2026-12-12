@@ -31,17 +31,18 @@ function SWEP:Cible()
   if IsValid(MEDIC.PatientDe(e)) then return e end
 end
 
+-- En solo, PrimaryAttack n'est appelé que côté serveur : c'est le serveur qui demande au client d'ouvrir la fiche
 function SWEP:PrimaryAttack()
   self:SetNextPrimaryFire(CurTime() + 0.5)
-  if CLIENT and IsFirstTimePredicted() then
+  if SERVER then
     local e = self:Cible()
-    if e then MEDIC.OuvrirMenu(e) end
+    if e then MEDIC.DemanderFiche(self:GetOwner(), e) end
   end
 end
 
 function SWEP:SecondaryAttack()
   self:SetNextSecondaryFire(CurTime() + 0.5)
-  if CLIENT and IsFirstTimePredicted() then MEDIC.OuvrirMenu(self:GetOwner()) end
+  if SERVER then MEDIC.DemanderFiche(self:GetOwner(), self:GetOwner()) end
 end
 
 function SWEP:Reload() end

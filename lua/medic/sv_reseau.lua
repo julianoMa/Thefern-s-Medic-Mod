@@ -14,6 +14,14 @@ util.AddNetworkString("MEDIC_Victime")
 util.AddNetworkString("MEDIC_Ouvrir")
 util.AddNetworkString("MEDIC_Fiche")
 util.AddNetworkString("MEDIC_Scope")
+util.AddNetworkString("MEDIC_OuvrirFiche")
+
+function MEDIC.DemanderFiche(ply, ent)
+  if not IsValid(ply) or not IsValid(MEDIC.PatientDe(ent)) then return end
+  net.Start("MEDIC_OuvrirFiche")
+  net.WriteEntity(ent)
+  net.Send(ply)
+end
 
 function MEDIC.EnvoyerVictime(ply, force)
   local P = ply.Medic
