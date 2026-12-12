@@ -279,6 +279,18 @@ ROUES.moniteur = function(p)
         fn = function() if d then retirer(p, d.k) else envoyerGeste(p, id) end end }
     end
   end
+  -- défibrillation directement depuis la roue
+  local F = fiche(p).defib
+  if enPlace(p, "electrodes_defib") and F and peut("defibrillation") then
+    local function defib(c, v) MEDIC.Action(MEDIC.ACT.DEFIB, p, function() net.WriteUInt(c, 3) net.WriteUInt(v or 0, 9) end) end
+    items[#items + 1] = { t = L("roue_analyser"), style = "bleu", desc = L("roue_analyser_desc"), fn = function() defib(1) end }
+    if F.mode == "manuel" then
+      items[#items + 1] = { t = L("roue_charger", 200), desc = L("roue_charger_desc"), fn = function() defib(2, 200) end }
+    end
+    items[#items + 1] = { t = L("roue_choc"), style = (F.ch or 0) > 0 and "rouge" or nil, off = (F.ch or 0) <= 0,
+      desc = (F.ch or 0) > 0 and L("roue_choc_pret", F.ch) or L("roue_choc_desc"), fn = function() defib(3) surface.PlaySound("medic/choc.wav") end }
+    if F.msg then items.info = L(F.msg) end
+  end
   items[#items + 1] = { t = L("roue_ecran"), style = "bleu", desc = L("roue_ecran_desc"), fn = function() MEDIC.OuvrirDossier(p, "scope") end }
   items[#items + 1] = { t = L("pni_mesurer"), fn = function() MEDIC.Action(MEDIC.ACT.PNI, p) end }
   items[#items + 1] = { t = L("pni_auto"), style = fiche(p).pni_auto and "vert" or nil, fn = function() MEDIC.Action(MEDIC.ACT.PNI_AUTO, p) end }

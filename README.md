@@ -5,7 +5,8 @@ Uniquement le système de soin : pas de véhicules, pas de grades, pas de rôles
 
 > **État : version 1.0 non testée en jeu.** Le code compile (LuaJIT) et la logique serveur passe un banc
 > d'essai hors GMod (`tools/test/simulation.lua`), mais rien n'a encore tourné dans Garry's Mod.
-> Les interfaces (fiche, scope, visionneuse d'imagerie, effets d'écran) n'ont jamais été affichées.
+> Les interfaces (roue des gestes, QTE, matériel visible sur le patient, scope posé, débriefing, effets
+> d'écran) n'ont jamais été affichées : attendez-vous à devoir ajuster des positions et des vitesses.
 > Les images d'imagerie et les sons sont **provisoires** (générés par script).
 
 ## Installation
@@ -29,11 +30,14 @@ Uniquement le système de soin : pas de véhicules, pas de grades, pas de rôles
    Le mannequin est aussi dans le menu Q > Entités > *Medic Mod* > *Mannequin de test*.
 5. Visez le mannequin et blessez-le : choisissez une blessure (zone, côté) et **Infliger**, ou un type de
    dégât et **Simuler le dégât**, ou tirez-lui simplement dessus avec une arme.
-6. Avec le sac en main, **clic gauche sur le mannequin** : le menu flottant s'ouvre sur le patient.
-   Des points apparaissent sur son corps : cliquez une zone pour voir ses gestes. Le menu à côté donne le
-   bilan ABCDE, les gestes globaux, les médicaments, le moniteur / défibrillateur, l'échographie et le
-   dossier complet. Clic droit : retour. Échap : fermer.
-   Autre façon : viser le patient et taper `medic_fiche` dans la console (ou `bind f medic_fiche`).
+6. Avec le sac en main, **visez une partie du corps du mannequin** (elle s'entoure de bleu et un panneau
+   indique ce qu'on y voit), puis :
+   - **clic gauche** : roue des gestes de cette zone (examiner, garrot, pansement, VVP...) ;
+   - **clic droit** : roue du patient (bilan ABCDE, gestes globaux, médicaments, moniteur, écho, dossier,
+     débriefing) ; sans patient visé, clic droit = se soigner soi-même ;
+   - **R** : dossier complet (fenêtre avec journal, scope en grand, défibrillateur).
+   Dans la roue : bougez la souris vers un secteur et cliquez, ou tapez 1 à 8. Clic droit : retour.
+   Chaque geste se fait en **QTE** ; clic droit pendant un geste : annuler.
 7. Pour l'imagerie d'hôpital, posez une *Radiographie*, un *Scanner*, une *IRM* ou un *Bloc opératoire*
    (menu Q > Entités > Medic Mod) à côté du mannequin, puis appuyez sur Utiliser (E) sur l'appareil.
 8. Pour ressentir les effets du blessé, ne visez rien et cliquez **Infliger** : la blessure vous vise vous-même.
@@ -71,19 +75,32 @@ cardioversion), adrénaline toutes les 4 min, amiodarone après le 3e choc. Les 
 non traitées empêchent presque toute reprise : il faut exsuffler le pneumothorax, ponctionner la
 tamponnade, remplir le patient...
 
-### Interaction : menu flottant et QTE
-- Le menu s'affiche **sur le patient** : chaque zone du corps est un point cliquable posé sur le modèle
-  (les saignements pulsent en rouge, les dispositifs posés sont des marques jaunes).
-- **Chaque action est un petit QTE** à la souris au lieu d'une simple attente :
-  - *cible* : cliquer les points avant qu'ils ne disparaissent (pansements, examens, matériel) ;
-  - *jauge* : cliquer quand l'aiguille passe dans le vert (piquer une veine, intuber, exsuffler) ;
-  - *maintenir* : garder le clic et relâcher dans le vert (serrer un garrot, pousser une seringue IV).
-  Trois ratés et le geste échoue. Un bouton **Annuler** reste toujours visible.
-- **Gestes continus au rythme** : MCE en cliquant à 100-120/min, BAVU une insufflation toutes les 6 s,
-  compression manuelle en maintenant le clic. L'efficacité (affichée) change vraiment la perfusion du
-  massage, la souffrance cérébrale et les chances de RACS.
-- Réglages : `QTE`, `QTEPartAttente`, `QTEDifficulte`, `QTEEchecsMax`, `QTERythme` dans `sh_config.lua`
-  (`QTE = false` remet l'ancienne barre d'attente).
+### Interaction : viser, roue, QTE
+- **Viser le corps** : la zone visée (tête, cou, thorax G/D, abdomen, bassin, bras et jambes G/D) est
+  repérée sur le squelette du modèle ; un panneau montre le saignement et le matériel déjà posé.
+- **Roue radiale** sans curseur : la vue est figée, la souris choisit un secteur. Médicaments rangés par
+  catégorie (arrêt / cardio, douleur, intubation, antidotes, remplissage...), puis dose et voie. Les voies
+  IV / IO sont grisées tant qu'il n'y a pas d'abord.
+- **Chaque geste est une suite de QTE** (le soignant s'accroupit, la vue reste sur le patient) :
+  - *cible* : amener le viseur sur les points et cliquer avant qu'ils ne disparaissent ;
+  - *jauge* : cliquer quand l'aiguille passe dans le vert (VVP, intubation, exsufflation) ;
+  - *maintenir* : garder le clic et relâcher dans le vert (serrer un garrot, pousser une seringue IV) ;
+  - *suivre* : garder le viseur dans un cercle qui bouge (gestes de précision : intubation, drain).
+  Le serveur valide chaque épreuve et répond à chaque fois : plus de blocage. Trois ratés : le geste échoue.
+- **Gestes continus au rythme** : MCE en cliquant à 100-120/min (métronome affiché), BAVU une insufflation
+  toutes les 6 s, compression manuelle en maintenant le clic. L'efficacité affichée change vraiment la
+  perfusion du massage, la souffrance cérébrale et les chances de RACS.
+- **Matériel visible par tous** sur le patient : garrot, pansements, minerve, attelles, attelle de traction,
+  ceinture pelvienne, matelas coquille, couverture de survie, masque O2 et bouteille, BAVU qui se gonfle,
+  sonde d'intubation, VVP / IO avec pied à perfusion et poche (rouge si transfusion), électrodes et DAE,
+  drain thoracique et bocal. Le sang coule des plaies qui saignent.
+- **Scope posé au sol** à côté de la tête, avec un écran animé (ECG, SpO2, PNI, EtCO2), un **bip au rythme
+  du cœur** dont la hauteur suit la SpO2 et des **alarmes** audibles autour.
+- **Soignants animés** : accroupis pendant les gestes, mouvements de massage et d'insufflation.
+- **Débriefing** en fin d'intervention (décès, bloc, soin complet) ou à la demande : score sur 100 et
+  mention, délais clés (premier geste, premier bilan, contrôle des hémorragies, premier MCE, premier choc,
+  première adrénaline), erreurs (adrénaline 1 mg sur pouls, morphine chez un hypotendu, choc sur rythme
+  non choquable...), chronologie complète et résumé à copier.
 
 ### Soins (fiche d'intervention)
 - **Bilan** ABCDE : conscience (AVPU, Glasgow), voies aériennes, ventilation (FR, auscultation),
@@ -116,7 +133,11 @@ battements de cœur, boiterie, impossibilité de courir, de tirer avec les deux 
 (ragdoll) en cas d'inconscience ou de paralysie, écran noir et possibilité d'abandonner après un délai.
 
 ## Configuration
-Tout est dans `lua/medic/sh_config.lua` (commenté). Pour ne pas perdre vos réglages lors d'une mise à jour,
+**En jeu (admins)** : menu Q > Utilitaires > Medic Mod > **Configuration** (ou `medic_config`), avec les
+présets **Arcade**, **Réaliste** et **Simulation**. Les valeurs sont enregistrées dans
+`data/medic/config.json` et priment sur le fichier Lua.
+
+Tout le reste est dans `lua/medic/sh_config.lua` (commenté). Pour ne pas perdre vos réglages lors d'une mise à jour,
 créez `lua/medic_config_perso.lua` dans un addon à vous et surchargez les valeurs :
 ```lua
 MEDIC.Config.Langue = "en"
@@ -126,7 +147,9 @@ MEDIC.Config.BalleTeteMortelle = "toutes"
 
 ## Commandes admin (console)
 `medic_soigner [joueur]`, `medic_blesser <blessure> [zone] [G|D] [joueur]`, `medic_acr <FV|TVSP|AESP|ASYSTOLIE> [joueur]`,
-`medic_etat [joueur]` (état interne détaillé), `medic_blessures` (liste des identifiants), `medic_test` (banc de test).
+`medic_etat [joueur]` (état interne détaillé), `medic_blessures` (liste des identifiants), `medic_test` (banc de test),
+`medic_config` (configuration en jeu). Pour tous : `medic_debrief` (débriefing du patient visé),
+`medic_dernier_debrief` (rouvrir le dernier), `medic_fiche` (dossier du patient visé).
 Sans joueur, la commande vise le joueur regardé, sinon vous-même.
 
 ## Hooks pour les développeurs
@@ -135,19 +158,20 @@ Sans joueur, la commande vise le joueur regardé, sinon vous-même.
 | `MEDIC_PeutSoigner(soignant, patient, action)` | `false` pour refuser (ex : réserver l'intubation à vos médecins). |
 | `MEDIC_PeutBlesser(ply, dmginfo)` | `false` pour ignorer un dégât. |
 | `MEDIC_ImagingCanRun(ply, patient, examen)` | `false` pour refuser un examen. |
-| `MEDIC_BlessureAjoutee`, `MEDIC_BlessureGuerie`, `MEDIC_ACR`, `MEDIC_RACS`, `MEDIC_Deces`, `MEDIC_Geste`, `MEDIC_Medicament`, `MEDIC_Surdosage`, `MEDIC_ImagingDone`, `MEDIC_AuSol`, `MEDIC_Releve` | Notifications (dossier patient, logs, économie...). |
+| `MEDIC_BlessureAjoutee`, `MEDIC_BlessureGuerie`, `MEDIC_ACR`, `MEDIC_RACS`, `MEDIC_Deces`, `MEDIC_Geste`, `MEDIC_GesteEchoue`, `MEDIC_Medicament`, `MEDIC_Examen`, `MEDIC_Choc`, `MEDIC_Surdosage`, `MEDIC_ImagingDone`, `MEDIC_AuSol`, `MEDIC_Releve` | Notifications (dossier patient, logs, économie...). |
+| `MEDIC_ActionLancee`, `MEDIC_QTEResultat`, `MEDIC_GesteRate`, `MEDIC_DebriefTermine(patient, data)` | Actions, QTE et débriefing (récompenses, statistiques, classements...). |
 
 ## Langues
-Français complet. Anglais : interface, noms des blessures, gestes et médicaments. Les signes cliniques,
-comptes rendus d'imagerie et libellés de doses restent en français tant qu'ils ne sont pas ajoutés aux
-tables `signes` / `cr` de `lua/medic/lang/en.lua`.
+Français et anglais complets : interface, blessures, gestes, médicaments (doses, indications,
+contre-indications), signes cliniques, comptes rendus d'imagerie, débriefing et configuration.
+Seules les notes pédagogiques des gestes (info-bulles) restent en français.
 
 ## Données et outils
 - `tools/data.py` + `tools/imagerie.py` → `python3 tools/gen.py` régénère `lua/medic/sh_donnees.lua` et
   `tools/medic_blessures.json`. Ne modifiez pas `sh_donnees.lua` à la main.
 - `python3 tools/gen_images.py` régénère les 490 images provisoires et les sons. Pour les remplacer par de
   vrais dessins, gardez les mêmes chemins ; les calques ont la taille de leur ancre (voir `imagerie.py`).
-- `luajit tools/test/simulation.lua` : banc d'essai hors jeu (bouchons de l'API GMod, 8 scénarios).
+- `luajit tools/test/simulation.lua` : banc d'essai hors jeu (bouchons de l'API GMod, 12 scénarios dont QTE, rythme du massage, débriefing, présets et anglais).
 
 ## Avertissement
 Jeu de rôle uniquement. Les doses et conduites à tenir s'inspirent des protocoles préhospitaliers, sont

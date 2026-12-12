@@ -8,6 +8,9 @@ MEDIC.Langues.fr = {
     flumazenil = "Flumazénil",
   },
   ui = {
+    roue_analyser = "Analyser le rythme", roue_analyser_desc = "Le DAE analyse (ne touchez pas le patient) et charge si le rythme est choquable",
+    roue_charger = "Charger %d J", roue_charger_desc = "Mode manuel : charge le défibrillateur", roue_choc = "Choc !",
+    roue_choc_pret = "Chargé à %d J : écartez-vous et choquez", roue_choc_desc = "Analysez ou chargez d'abord",
     -- configuration en jeu
     rg_menu = "Configuration", rg_aide = "Réglages du serveur, enregistrés dans data/medic/config.json.",
     rg_admin = "Réservé aux admins.", rg_presets = "Présets :", rg_appliquer = "Appliquer les modifications", rg_enregistre = "Configuration enregistrée.",

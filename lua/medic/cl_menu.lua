@@ -551,7 +551,7 @@ net.Receive("MEDIC_Appareil", function()
   for i = 1, n do patients[i] = net.ReadEntity() end
   local fr = vgui.Create("DFrame")
   fr:SetSize(560, 420) fr:Center() fr:MakePopup()
-  fr:SetTitle(exam == "bloc" and L("bloc_titre") or MEDIC.Data.imagerie.examens[exam].nom)
+  fr:SetTitle(exam == "bloc" and L("bloc_titre") or MEDIC.CR(MEDIC.Data.imagerie.examens[exam].nom))
   if n == 0 then
     local l = vgui.Create("DLabel", fr) l:SetText(L("app_aucun_patient")) l:Dock(FILL) l:SetFont("MedicNormal") l:SetContentAlignment(5)
     return
@@ -590,5 +590,5 @@ net.Receive("MEDIC_Appareil", function()
       b:Dock(TOP) b:DockMargin(0, 0, 0, 4)
     end
   end
-  local note = d:Add("DLabel") note:SetText(E.note or "") note:SetWrap(true) note:SetAutoStretchVertical(true) note:Dock(TOP) note:DockMargin(0, 8, 0, 0)
+  local note = d:Add("DLabel") note:SetText(MEDIC.CR(E.note or "")) note:SetWrap(true) note:SetAutoStretchVertical(true) note:Dock(TOP) note:DockMargin(0, 8, 0, 0)
 end)

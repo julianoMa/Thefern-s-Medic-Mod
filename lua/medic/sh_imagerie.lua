@@ -166,7 +166,7 @@ if SERVER then
     if not ok then return MEDIC.Message(ply, why or "err_refuse") end
     local v = IM.GetVitals(patient)
     if not E.patient_instable_ok and (v.acr or (v.tas or 120) < D.regles.tas_min_instable) then
-      return MEDIC.Message(ply, "err_img_instable", E.nom)
+      return MEDIC.Message(ply, "err_img_instable", MEDIC.CR(E.nom))
     end
     if not E.metal_ok then
       local metal = IM.PatientHasMetal(patient)
@@ -190,13 +190,13 @@ if SERVER then
       send(ply, patient, exam, res)
       local zn = {}
       for _, z in ipairs(valides) do zn[#zn + 1] = MEDIC.NomZone(z) end
-      MEDIC.Journal(patient, MEDIC.L("j_imagerie", E.nom, table.concat(zn, ", ")), ply)
+      MEDIC.Journal(patient, MEDIC.L("j_imagerie", MEDIC.CR(E.nom), table.concat(zn, ", ")), ply)
     end
     if exam == "echo" then
       -- la sonde est tenue : action minutée du soignant
-      MEDIC.Lancer(ply, patient, delai, E.nom, terminer, "echo")
+      MEDIC.Lancer(ply, patient, delai, MEDIC.CR(E.nom), terminer, "echo")
     else
-      MEDIC.Message(ply, "msg_img_cours", E.nom, math.Round(delai))
+      MEDIC.Message(ply, "msg_img_cours", MEDIC.CR(E.nom), math.Round(delai))
       timer.Simple(delai, terminer)
     end
   end
@@ -297,7 +297,7 @@ if CLIENT then
   function IM.Open(nom, exam, res)
     local E = D.examens[exam]
     local fr = vgui.Create("DFrame")
-    fr:SetTitle(E.nom .. " : " .. nom)
+    fr:SetTitle(MEDIC.CR(E.nom) .. " : " .. nom)
     fr:SetSize(math.min(ScrW() - 40, 1000), math.min(ScrH() - 40, 760))
     fr:Center()
     fr:MakePopup()
