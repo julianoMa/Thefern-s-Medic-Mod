@@ -8,6 +8,15 @@ MEDIC.Langues.fr = {
     flumazenil = "Flumazénil",
   },
   ui = {
+    -- interface épurée
+    en_cours = "En cours : %s", pret = "Prêt : aucune action en cours", annuler = "Annuler",
+    examiner_zone = "Examiner : %s", examiner_zone_choisir = "Examiner une zone (cliquez la silhouette)",
+    gestes_zone = "Gestes sur %s", gestes_global = "Corps entier", corps_entier = "Corps entier",
+    soigner_aide = "Cliquez une zone de la silhouette pour voir ses gestes. Vert = en place (cliquer pour retirer).",
+    perfusions = "Perfusions en cours", arreter = "Arrêter",
+    abord_ok = "Abord veineux en place : %s",
+    abord_aucun = "Pas de voie veineuse : posez une VVP ou une IO (onglet Soigner) pour les voies IV/IO.",
+    onglet_examiner = "Examiner", onglet_soigner = "Soigner", etat_sol = "Au sol", fermer = "Fermer",
     -- zones / côtés
     zone_tete = "Tête", zone_cou = "Cou", zone_thorax = "Thorax", zone_abdomen = "Abdomen", zone_bassin = "Bassin",
     zone_bras = "Bras", zone_jambe = "Jambe", zone_global = "Corps entier", zone_choix = "zone au choix",

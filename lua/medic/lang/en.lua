@@ -64,6 +64,15 @@ MEDIC.Langues.en = {
     etomidate = "Etomidate", suxamethonium = "Suxamethonium", flumazenil = "Flumazenil",
   },
   ui = {
+    -- clean interface
+    en_cours = "In progress: %s", pret = "Ready: no action in progress", annuler = "Cancel",
+    examiner_zone = "Examine: %s", examiner_zone_choisir = "Examine a zone (click the body)",
+    gestes_zone = "Procedures on %s", gestes_global = "Whole body", corps_entier = "Whole body",
+    soigner_aide = "Click a body zone to see its procedures. Green = in place (click to remove).",
+    perfusions = "Running infusions", arreter = "Stop",
+    abord_ok = "Vascular access in place: %s",
+    abord_aucun = "No IV access: place an IV or IO line (Treat tab) to use IV/IO routes.",
+    onglet_examiner = "Examine", onglet_soigner = "Treat", etat_sol = "On the ground", fermer = "Close",
     zone_tete = "Head", zone_cou = "Neck", zone_thorax = "Chest", zone_abdomen = "Abdomen", zone_bassin = "Pelvis",
     zone_bras = "Arm", zone_jambe = "Leg", zone_global = "Whole body", zone_choix = "any zone",
     cote_G = "left", cote_D = "right", silh_droite = "R", silh_gauche = "L",
