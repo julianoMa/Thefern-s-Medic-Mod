@@ -43,43 +43,56 @@ end
 ---------------------------------------------------------------------------
 -- Actions minutées (barre de progression côté client)
 ---------------------------------------------------------------------------
+-- QTE : messages serveur -> client
+--   1 début   : nom, types, pas, patient, zone
+--   2 réponse : étapes faites, résultat (1 ok, 2 raté, 0 trop tôt), délai avant la suivante, essais restants
+--   3 fin     : raison (0 annulé / interrompu, 1 réussi, 2 échoué)
+util.AddNetworkString("MEDIC_QTE")
+local function qte(ply, op, ecrire)
+  net.Start("MEDIC_QTE")
+  net.WriteUInt(op, 3)
+  ecrire()
+  net.Send(ply)
+end
+
 -- cle : id du geste ("garrot"), "ex_<examen>" ou "medoc_<voie>", pour choisir les épreuves QTE
-function MEDIC.Lancer(soignant, patient, duree, nom, fn, cle)
+function MEDIC.Lancer(soignant, patient, duree, nom, fn, cle, zone)
   if soignant.MedicAction then MEDIC.Message(soignant, "err_occupe") return end
   MEDIC.StopContinu(soignant)
   local now = CurTime()
-  local A = { fin = now + duree, patient = patient, fn = fn, pos = soignant:GetPos() }
+  local A = { fin = now + duree, patient = patient, fn = fn, pos = soignant:GetPos(), cle = cle, debut = now }
   soignant.MedicAction = A
   soignant:SetNWString("MedicActNom", nom)
-  soignant:SetNWEntity("MedicActPatient", patient)
+  soignant:SetNWFloat("MedicActDebut", now)
   -- les gestes continus (MCE, BAVU...) démarrent tout de suite : leur QTE est le rythme
   if C.QTE and not MEDIC.QTEContinus[cle or ""] then
     local types = MEDIC.TypesQTE(cle or "")
     A.types, A.n, A.faites, A.rates = types, #types, 0, 0
-    A.pas = math.max(0.4, duree * (C.QTEPartAttente or 0.3) / #types)
+    A.pas = math.max(0.5, duree * (C.QTEPartAttente or 0.3) / #types)
     A.pret = now + A.pas
     A.fin = nil
-    soignant:SetNWString("MedicActTypes", types)
-    soignant:SetNWInt("MedicActFaites", 0)
-    soignant:SetNWFloat("MedicActPret", A.pret)
-    soignant:SetNWFloat("MedicActDebut", now)
     soignant:SetNWFloat("MedicActFin", now + 3600) -- occupé jusqu'à la fin des épreuves
+    qte(soignant, 1, function()
+      net.WriteString(nom) net.WriteString(types) net.WriteFloat(A.pas)
+      net.WriteEntity(patient) net.WriteString(zone or "")
+    end)
   else
-    soignant:SetNWString("MedicActTypes", "")
-    soignant:SetNWFloat("MedicActDebut", now)
     soignant:SetNWFloat("MedicActFin", now + duree)
   end
+  hook.Run("MEDIC_ActionLancee", soignant, patient, cle, nom)
 end
 
-local function finAction(ply)
+-- raison : 0 annulé / interrompu, 1 réussi, 2 échoué
+local function finAction(ply, raison)
+  local A = ply.MedicAction
   ply.MedicAction = nil
   ply:SetNWFloat("MedicActFin", 0)
-  ply:SetNWString("MedicActTypes", "")
+  if A and A.types then qte(ply, 3, function() net.WriteUInt(raison or 0, 2) end) end
 end
 MEDIC.FinAction = finAction
 
 local function terminer(ply, A)
-  finAction(ply)
+  finAction(ply, 1)
   local ok, err = pcall(A.fn)
   if not ok then ErrorNoHalt("[Medic] " .. tostring(err) .. "\n") end
 end
@@ -90,12 +103,12 @@ hook.Add("Think", "MEDIC_Actions", function()
     local A = ply.MedicAction
     if A then
       local p = A.patient
-      if not MEDIC.EnVie(p) or not ply:Alive() or ply:GetPos():Distance(A.pos) > 50 then
-        finAction(ply)
+      if not MEDIC.EnVie(p) or not ply:Alive() or ply:GetPos():Distance(A.pos) > 60 then
+        finAction(ply, 0)
         MEDIC.Message(ply, "err_interrompu")
       elseif A.types then
-        -- épreuve ouverte depuis trop longtemps sans réponse
-        if now > A.pret + 25 then finAction(ply) MEDIC.Message(ply, "err_interrompu") end
+        -- épreuve ouverte depuis trop longtemps sans réponse (joueur parti, client bloqué)
+        if now > A.pret + 30 then finAction(ply, 0) MEDIC.Message(ply, "err_interrompu") end
       elseif now >= A.fin then
         terminer(ply, A)
       end
@@ -103,33 +116,44 @@ hook.Add("Think", "MEDIC_Actions", function()
   end
 end)
 
--- Résultat d'une épreuve QTE envoyé par le client
-util.AddNetworkString("MEDIC_QTE")
 net.Receive("MEDIC_QTE", function(_, ply)
   local op = net.ReadUInt(2)
   local now = CurTime()
   if op == 1 then
+    local etape = net.ReadUInt(4)
     local reussi = net.ReadBool()
     local A = ply.MedicAction
-    if not A or not A.types then return end
-    if now < A.pret - 0.15 then return end -- épreuve pas encore ouverte
+    if not A or not A.types or etape ~= A.faites + 1 then return end
+    local function repondre(res, delai)
+      qte(ply, 2, function()
+        net.WriteUInt(A.faites, 4) net.WriteUInt(res, 2) net.WriteFloat(delai)
+        net.WriteUInt(math.max(0, (C.QTEEchecsMax or 3) - A.rates), 4)
+      end)
+    end
+    -- trop tôt (horloge du client en avance) : on redonne le délai sans pénalité
+    if now < A.pret - 0.6 then repondre(0, A.pret - now) return end
     if reussi then
-      if now - A.pret < 0.3 then return end -- trop rapide pour être humain
       A.faites = A.faites + 1
-      ply:SetNWInt("MedicActFaites", A.faites)
-      if A.faites >= A.n then terminer(ply, A) return end
-      A.pret = now + A.pas
-    else
-      A.rates = A.rates + 1
-      if A.rates >= (C.QTEEchecsMax or 3) then
-        finAction(ply)
-        MEDIC.Message(ply, "qte_echec", ply:GetNWString("MedicActNom", ""))
+      if A.faites >= A.n then
+        hook.Run("MEDIC_QTEResultat", ply, A.patient, A.cle, true)
+        terminer(ply, A)
         return
       end
-      A.pret = now + 0.8
-      MEDIC.Message(ply, "qte_rate", (C.QTEEchecsMax or 3) - A.rates)
+      A.pret = now + A.pas
+      repondre(1, A.pas)
+    else
+      A.rates = A.rates + 1
+      hook.Run("MEDIC_QTEResultat", ply, A.patient, A.cle, false)
+      if A.rates >= (C.QTEEchecsMax or 3) then
+        local nom = ply:GetNWString("MedicActNom", "")
+        finAction(ply, 2)
+        MEDIC.Message(ply, "qte_echec", nom)
+        hook.Run("MEDIC_GesteRate", ply, A.patient, A.cle)
+        return
+      end
+      A.pret = now + 0.9
+      repondre(2, 0.9)
     end
-    ply:SetNWFloat("MedicActPret", A.pret)
   elseif op == 2 then
     -- qualité du rythme d'un geste continu (0..100)
     local q = math.Clamp(net.ReadUInt(7), 0, 100) / 100
@@ -612,7 +636,7 @@ net.Receive("MEDIC_Action", function(_, ply)
     local duree = C.DureeGestes[tx] or 5
     MEDIC.Lancer(ply, patient, duree, texteGeste(tx, zone, cote), function()
       if MEDIC.PeutAgir(ply, patient, tx) then MEDIC.AppliquerGeste(patient, tx, zone, cote, ply) end
-    end, tx)
+    end, tx, zone and (zone .. (cote or "")) or nil)
 
   elseif typ == A.MEDOC then
     local id = MEDIC.MedicamentIds[net.ReadUInt(6)]
@@ -642,7 +666,7 @@ net.Receive("MEDIC_Action", function(_, ply)
     if not ok then if err then MEDIC.Message(ply, err) end return end
     MEDIC.Lancer(ply, patient, MEDIC.Examens[ex], L("ex_" .. (ex:match("^zone_") and "zone" or ex)), function()
       MEDIC.Examiner(patient, ex, ply)
-    end, "ex_" .. ex)
+    end, "ex_" .. ex, ex:match("^zone_(.+)$"))
 
   elseif typ == A.DEFIB then
     local cmd = net.ReadUInt(3)
@@ -665,7 +689,7 @@ net.Receive("MEDIC_Action", function(_, ply)
 
   elseif typ == A.STOP then
     MEDIC.StopContinu(ply)
-    if ply.MedicAction then finAction(ply) end
+    if ply.MedicAction then finAction(ply, 0) end
 
   elseif typ == A.PNI or typ == A.PNI_AUTO then
     local ok = MEDIC.PeutAgir(ply, patient, "bilan")

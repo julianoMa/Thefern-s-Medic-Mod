@@ -64,6 +64,19 @@ MEDIC.Langues.en = {
     etomidate = "Etomidate", suxamethonium = "Suxamethonium", flumazenil = "Flumazenil",
   },
   ui = {
+    -- wheel and QTE
+    qte_bien = "Good!", qte_fini = "%s: done", qte_annule = "Action cancelled",
+    qte_s = "Keep the reticle inside the circle", qte_annuler_aide = "Mouse: aim   ·   Left click: act   ·   Right click: cancel",
+    qte_arreter_aide = "Right click: stop",
+    roue_examiner = "Examine the area", roue_pose_par = "Placed by %s at %s", roue_ecran = "Monitor / defib screen",
+    roue_ecran_desc = "Opens the full-size monitor and defibrillator", roue_zones = "Choose a body part",
+    roue_suite = "More", roue_retour = "Center click or right click: back", roue_fermer = "Center click or right click: close",
+    roue_aide = "Mouse: choose   ·   Left click: confirm   ·   Right click: back   ·   1-8: shortcuts",
+    cat_acr = "Arrest / cardiac", cat_douleur = "Pain", cat_iot = "Intubation / sedation", cat_antidotes = "Antidotes",
+    cat_remplissage = "Bleeding / fluids", cat_divers = "Other",
+    vise_saign_1 = "Bleeding", vise_saign_2 = "Heavy bleeding", vise_saign_3 = "Massive haemorrhage!",
+    aide_vise = "Left click: treat this area   ·   Right click: patient menu   ·   R: record",
+    aide_soi = "Right click: treat yourself   ·   R: my record",
     -- QTE and floating menu
     qte_c = "Click the targets before they vanish", qte_j = "Click when the needle is in the green",
     qte_m = "Hold the click, release in the green", qte_prepare = "Getting ready...", qte_rate_court = "Missed! Try again",
@@ -71,10 +84,9 @@ MEDIC.Langues.en = {
     qte_rythme_r = "Click in rhythm (100 to 120 / min)", qte_rythme_v = "One breath (click) every 6 s",
     qte_rythme_h = "Hold the click to compress", qte_qualite = "Efficiency %d %%",
     qte_attendre = "Wait %d s", qte_insuffler = "Breathe!",
-    flot_aide = "Click a body part to see its procedures", flot_bilan = "ABCDE assessment", flot_global = "Whole-body procedures",
+    flot_bilan = "ABCDE assessment", flot_global = "Whole-body procedures",
     flot_medocs = "Drugs", flot_moniteur = "Monitor and defibrillator", flot_echo = "Ultrasound",
-    flot_dossier = "Full record", flot_ecran = "Show monitor / defib screen",
-    flot_retour = "Right click: back", flot_fermer_aide = "Right click or Esc: close",
+    flot_dossier = "Full record",
     -- clean interface
     en_cours = "In progress: %s", pret = "Ready: no action in progress", annuler = "Cancel",
     examiner_zone = "Examine: %s", examiner_zone_choisir = "Examine a zone (click the body)",

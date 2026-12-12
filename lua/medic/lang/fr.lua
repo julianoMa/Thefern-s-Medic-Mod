@@ -8,6 +8,19 @@ MEDIC.Langues.fr = {
     flumazenil = "Flumazénil",
   },
   ui = {
+    -- roue et QTE
+    qte_bien = "Bien !", qte_fini = "%s : réussi", qte_annule = "Action annulée",
+    qte_s = "Gardez le viseur dans le cercle", qte_annuler_aide = "Souris : viser   ·   Clic gauche : agir   ·   Clic droit : annuler",
+    qte_arreter_aide = "Clic droit : arrêter",
+    roue_examiner = "Examiner la zone", roue_pose_par = "Posé par %s à %s", roue_ecran = "Écran scope / défib",
+    roue_ecran_desc = "Ouvre le scope et le défibrillateur en grand", roue_zones = "Choisir une zone",
+    roue_suite = "Suite", roue_retour = "Clic au centre ou clic droit : retour", roue_fermer = "Clic au centre ou clic droit : fermer",
+    roue_aide = "Souris : choisir   ·   Clic gauche : valider   ·   Clic droit : retour   ·   1-8 : raccourcis",
+    cat_acr = "Arrêt / cardio", cat_douleur = "Douleur", cat_iot = "Intubation / sédation", cat_antidotes = "Antidotes",
+    cat_remplissage = "Hémorragie / remplissage", cat_divers = "Autres",
+    vise_saign_1 = "Saignement", vise_saign_2 = "Saignement abondant", vise_saign_3 = "Hémorragie massive !",
+    aide_vise = "Clic gauche : gestes sur la zone   ·   Clic droit : menu du patient   ·   R : dossier",
+    aide_soi = "Clic droit : se soigner   ·   R : mon dossier",
     -- QTE et menu flottant
     qte_c = "Cliquez les cibles avant qu'elles disparaissent", qte_j = "Cliquez quand le trait est dans le vert",
     qte_m = "Maintenez le clic, relâchez dans le vert", qte_prepare = "Préparation...", qte_rate_court = "Raté ! On recommence",
@@ -15,10 +28,9 @@ MEDIC.Langues.fr = {
     qte_rythme_r = "Cliquez en rythme (100 à 120 / min)", qte_rythme_v = "Une insufflation (clic) toutes les 6 s",
     qte_rythme_h = "Maintenez le clic pour comprimer", qte_qualite = "Efficacité %d %%",
     qte_attendre = "Attendez %d s", qte_insuffler = "Insufflez !",
-    flot_aide = "Cliquez une partie du corps pour ses gestes", flot_bilan = "Bilan ABCDE", flot_global = "Gestes corps entier",
+    flot_bilan = "Bilan ABCDE", flot_global = "Gestes corps entier",
     flot_medocs = "Médicaments", flot_moniteur = "Moniteur et défibrillateur", flot_echo = "Échographie",
-    flot_dossier = "Dossier complet", flot_ecran = "Afficher l'écran scope / défib",
-    flot_retour = "Clic droit : retour", flot_fermer_aide = "Clic droit ou Échap : fermer",
+    flot_dossier = "Dossier complet",
     -- interface épurée
     en_cours = "En cours : %s", pret = "Prêt : aucune action en cours", annuler = "Annuler",
     examiner_zone = "Examiner : %s", examiner_zone_choisir = "Examiner une zone (cliquez la silhouette)",

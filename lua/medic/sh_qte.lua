@@ -3,6 +3,7 @@
     c = cible     : cliquer les points qui apparaissent avant qu'ils ne disparaissent
     j = jauge     : cliquer quand l'aiguille passe dans la zone verte
     m = maintenir : garder le clic enfoncé et relâcher dans la zone verte
+    s = suivre    : garder le viseur dans le cercle qui bouge (geste de précision)
   Les gestes continus (MCE, BAVU, compression) se font au rythme :
     r = compressions thoraciques (100 à 120 / min)
     v = ventilation au ballon (1 insufflation toutes les 5 à 7 s)
@@ -12,15 +13,15 @@ MEDIC = MEDIC or {}
 
 MEDIC.QTEGestes = {
   garrot = "mm", garrot_jonctionnel = "cmm", ceinture_pelvienne = "cm",
-  pansement_compressif = "cm", pansement_hemostatique = "ccm", pansement_3_cotes = "cj",
-  exsufflation_aiguille = "cj", thoracostomie_doigt = "cjm", drainage_thoracique = "cjmj", pericardiocentese = "cjj",
+  pansement_compressif = "cm", pansement_hemostatique = "csm", pansement_3_cotes = "cs",
+  exsufflation_aiguille = "sj", thoracostomie_doigt = "csm", drainage_thoracique = "csmj", pericardiocentese = "csj",
   collier_cervical = "cm", matelas_coquille = "ccm", attelle = "cm", attelle_traction = "cmm",
   refroidissement = "c", lavage_abondant = "cc", champ_humide = "c", couverture_survie = "c", decontamination = "ccc",
-  lva = "j", aspiration = "c", canule_guedel = "j", pls = "m", o2_mhc = "c",
-  iot = "jjm", cricothyroidotomie = "cjjm",
-  vvp = "cj", vio = "jm",
+  lva = "j", aspiration = "s", canule_guedel = "j", pls = "m", o2_mhc = "c",
+  iot = "jsm", cricothyroidotomie = "csjm",
+  vvp = "sj", vio = "jm",
   scope = "cc", electrodes_defib = "c", capno = "c", sonde_temp = "c",
-  bloc = "cjmj", retirer = "c", echo = "cjc",
+  bloc = "csmj", retirer = "c", echo = "sc",
 }
 
 MEDIC.QTEContinus = { mce = "r", bavu = "v", compression_manuelle = "h" }

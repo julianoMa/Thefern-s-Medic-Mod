@@ -171,7 +171,8 @@ local function joueurQTE()
   for _, ply in ipairs(player.GetAll()) do
     local A = ply.MedicAction
     if A and A.types and now >= A.pret + 0.5 then
-      net.ReadUInt = function() return 1 end
+      local seq, k = { 1, A.faites + 1 }, 0
+      net.ReadUInt = function() k = k + 1 return seq[k] end
       net.ReadBool = function() return true end
       recv.MEDIC_QTE(0, ply)
     end
@@ -399,21 +400,23 @@ QTEAuto = false
 geste(soignant, m2, "garrot", "jambe", "G")
 local A0 = soignant.MedicAction
 verifier(A0 and A0.types == MEDIC.TypesQTE("garrot"), "le garrot démarre une action à QTE (" .. tostring(A0 and A0.types) .. ")")
-for _ = 1, 3 do
-  avancer(3)
-  net.ReadUInt = function() return 1 end
-  net.ReadBool = function() return false end
+local function resultat(ok)
+  local seq, k = { 1, (soignant.MedicAction and soignant.MedicAction.faites or 0) + 1 }, 0
+  net.ReadUInt = function() k = k + 1 return seq[k] end
+  net.ReadBool = function() return ok end
   recv.MEDIC_QTE(0, soignant)
 end
+for _ = 1, 3 do avancer(3) resultat(false) end
 verifier(soignant.MedicAction == nil and not MEDIC.ADispositif(MEDIC.Etat(m2), "garrot"), "3 épreuves ratées : le geste échoue")
 -- succès trop rapide refusé
 geste(soignant, m2, "garrot", "jambe", "G")
 local A1 = soignant.MedicAction
-now = A1.pret + 0.05
-net.ReadUInt = function() return 1 end
-net.ReadBool = function() return true end
-recv.MEDIC_QTE(0, soignant)
-verifier(A1.faites == 0, "une réussite trop rapide est ignorée")
+now = A1.pret - 2
+resultat(true)
+verifier(A1.faites == 0, "une réussite envoyée avant l'ouverture de l'épreuve est ignorée")
+now = A1.pret + 0.4
+resultat(true)
+verifier(A1.faites == 1, "une réussite dans les temps est comptée")
 action(soignant, 6, m2, 6)
 MEDIC.DeclencherACR(m2, "ASYSTOLIE")
 geste(soignant, m2, "mce") avancer(1)

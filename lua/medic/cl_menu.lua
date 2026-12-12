@@ -492,7 +492,7 @@ function MEDIC.OuvrirDossier(ent, onglet)
     draw.SimpleText(table.concat(s, "  ·  "), "MedicNormal", 16, 42, COUL.gris)
   end
   fr.OnRemove = function()
-    local flot = MEDIC.Flot and MEDIC.Flot.patient == patient
+    local flot = MEDIC.Abonne == patient
     if MEDIC.Epingle ~= patient and not flot then MEDIC.Ouvrir(NULL) end
   end
   fr.Think = function() if not MEDIC.EnVie(patient) then fr:Remove() end end
