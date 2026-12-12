@@ -146,7 +146,7 @@ MEDIC.Langues.en = {
     err_pls_mce = "Not during compressions.", err_abord_vvp = "No IV line.", err_abord_vio = "No intraosseous access.",
     err_po = "Oral route impossible: patient not alert enough.", err_inh = "The patient is not breathing.",
     err_electrodes = "Attach the pads first.", err_img_appareil = "No machine within reach of the patient.",
-    err_img_zone = "This exam cannot explore that zone.", err_img_niveau = "Ultrasound requires trained staff.",
+    err_img_zone = "This exam cannot explore that zone.",
     err_img_instable = "Unstable patient: no %s.", err_img_metal = "MRI refused: metallic foreign body.",
     res_douleur = "Sharp pain: %s", res_douleur_atroce = "Excruciating pain: %s", res_saigne = "You are bleeding heavily (%s)",
     res_respire = "You struggle to breathe", res_membre = "You can no longer use: %s", res_vision = "Your vision blurs",

@@ -32,9 +32,6 @@ if SERVER then
     local P = MEDIC.Etat(patient)
     return { tas = P.vit.tas, acr = P.acr ~= nil }
   end
-  function IM.OperatorLevel(ply)
-    return hook.Run("MEDIC_NiveauOperateur", ply) or C.NiveauParDefaut or "medecin"
-  end
   -- Appareil d'imagerie proche du patient et du soignant
   function IM.Appareil(ply, patient, exam)
     local cls = IM.Appareils[exam]
@@ -78,7 +75,7 @@ if SERVER then
     return (seed(inst, "cote") % 2 == 0) and "D" or "G"
   end
 
-  -- Calques d'un examen sur une zone. mult = sensibilité liée au niveau de l'opérateur
+  -- Calques d'un examen sur une zone. mult = multiplicateur de sensibilité (1 par défaut)
   function IM.Compute(patient, exam, zone, mult)
     local layers, crs, now, uniq = {}, {}, CurTime(), {}
     local P = MEDIC.Etat(patient)
@@ -167,9 +164,6 @@ if SERVER then
     if #valides == 0 then return MEDIC.Message(ply, "err_img_zone") end
     local ok, why = IM.CanRun(ply, patient, exam)
     if not ok then return MEDIC.Message(ply, why or "err_refuse") end
-    local lvl = IM.OperatorLevel(ply)
-    local mult = E.mult_niveau[lvl]
-    if exam == "echo" and not mult then return MEDIC.Message(ply, "err_img_niveau") end
     local v = IM.GetVitals(patient)
     if not E.patient_instable_ok and (v.acr or (v.tas or 120) < D.regles.tas_min_instable) then
       return MEDIC.Message(ply, "err_img_instable", E.nom)
@@ -189,7 +183,7 @@ if SERVER then
       if ply:GetPos():Distance(MEDIC.PosPatient(patient)) > (E.distance_max + C.DistanceAppareil) * 2 then return MEDIC.Message(ply, "err_interrompu") end
       local res = {}
       for _, z in ipairs(valides) do
-        local layers, crs = IM.Compute(patient, exam, z, mult or 1)
+        local layers, crs = IM.Compute(patient, exam, z, 1)
         res[#res + 1] = { zone = z, layers = layers, crs = crs }
         hook.Run("MEDIC_ImagingDone", ply, patient, exam, z, layers, crs)
       end

@@ -1,7 +1,7 @@
 # Thefern's Medic Mod
 
 Addon Garry's Mod de soins réalistes pour le roleplay médical, centré sur l'intervention de terrain.
-Uniquement le système de soin : pas de véhicules, pas de grades, pas de métiers imposés.
+Uniquement le système de soin : pas de véhicules, pas de grades, pas de rôles. Tout soignant équipé du sac peut faire tous les gestes et donner tous les médicaments.
 
 > **État : version 1.0 non testée en jeu.** Le code compile (LuaJIT) et la logique serveur passe un banc
 > d'essai hors GMod (`tools/test/simulation.lua`), mais rien n'a encore tourné dans Garry's Mod.
@@ -95,7 +95,6 @@ Sans joueur, la commande vise le joueur regardé, sinon vous-même.
 |---|---|
 | `MEDIC_PeutSoigner(soignant, patient, action)` | `false` pour refuser (ex : réserver l'intubation à vos médecins). |
 | `MEDIC_PeutBlesser(ply, dmginfo)` | `false` pour ignorer un dégât. |
-| `MEDIC_NiveauOperateur(ply)` | `"medecin"` ou `"infirmier"` (sensibilité de l'échographie). |
 | `MEDIC_ImagingCanRun(ply, patient, examen)` | `false` pour refuser un examen. |
 | `MEDIC_BlessureAjoutee`, `MEDIC_BlessureGuerie`, `MEDIC_ACR`, `MEDIC_RACS`, `MEDIC_Deces`, `MEDIC_Geste`, `MEDIC_Medicament`, `MEDIC_Surdosage`, `MEDIC_ImagingDone`, `MEDIC_AuSol`, `MEDIC_Releve` | Notifications (dossier patient, logs, économie...). |
 

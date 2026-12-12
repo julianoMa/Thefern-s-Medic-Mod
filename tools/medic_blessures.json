@@ -44,325 +44,271 @@
  "traitements": {
   "compression_manuelle": {
    "nom": "Compression manuelle directe",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Temporaire : le soignant ne peut rien faire d'autre"
   },
   "pansement_compressif": {
    "nom": "Pansement compressif",
-   "niveau": "secouriste",
    "type": "geste",
    "note": ""
   },
   "pansement_hemostatique": {
    "nom": "Pansement hémostatique (méchage)",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Plaies jonctionnelles et cou"
   },
   "garrot": {
    "nom": "Garrot tourniquet",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Noter l'heure ; au-delà de 2 h en jeu compressé, risque d'ischémie"
   },
   "garrot_jonctionnel": {
    "nom": "Garrot jonctionnel",
-   "niveau": "infirmier",
    "type": "geste",
    "note": "Aine et aisselle"
   },
   "ceinture_pelvienne": {
    "nom": "Ceinture pelvienne",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Au niveau des grands trochanters"
   },
   "pansement_3_cotes": {
    "nom": "Pansement 3 côtés / chest seal à valve",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Un pansement totalement occlusif sans valve peut créer un pneumothorax compressif"
   },
   "exsufflation_aiguille": {
    "nom": "Exsufflation à l'aiguille",
-   "niveau": "medecin",
    "type": "geste",
    "note": "2e espace intercostal ligne médio-claviculaire ou 4-5e ligne axillaire ; 30 % de récidive"
   },
   "thoracostomie_doigt": {
    "nom": "Thoracostomie au doigt",
-   "niveau": "medecin",
    "type": "geste",
    "note": "Patient intubé ventilé"
   },
   "drainage_thoracique": {
    "nom": "Drainage thoracique",
-   "niveau": "medecin",
    "type": "geste",
    "note": "Définitif"
   },
   "pericardiocentese": {
    "nom": "Péricardiocentèse",
-   "niveau": "medecin",
    "type": "geste",
    "note": "Geste de sauvetage, temporaire"
   },
   "collier_cervical": {
    "nom": "Collier cervical",
-   "niveau": "secouriste",
    "type": "geste",
    "note": ""
   },
   "matelas_coquille": {
    "nom": "Matelas immobilisateur à dépression",
-   "niveau": "secouriste",
    "type": "geste",
    "note": ""
   },
   "attelle": {
    "nom": "Attelle (dépression ou rigide)",
-   "niveau": "secouriste",
    "type": "geste",
    "note": ""
   },
   "attelle_traction": {
    "nom": "Attelle de traction",
-   "niveau": "infirmier",
    "type": "geste",
    "note": "Fracture du fémur"
   },
   "refroidissement": {
    "nom": "Refroidissement à l'eau tempérée 15 min",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Dans les 20 premières minutes ; attention hypothermie si > 20 % SCB"
   },
   "lavage_abondant": {
    "nom": "Lavage abondant à l'eau 15-20 min",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Brûlure chimique, projection oculaire"
   },
   "champ_humide": {
    "nom": "Champ stérile humide (ne pas réintégrer)",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Éviscération"
   },
   "couverture_survie": {
    "nom": "Couverture de survie / réchauffement",
-   "niveau": "secouriste",
    "type": "geste",
    "note": ""
   },
   "lva": {
    "nom": "Libération des voies aériennes",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Subluxation mandibulaire si trauma"
   },
   "aspiration": {
    "nom": "Aspiration des mucosités",
-   "niveau": "secouriste",
    "type": "geste",
    "note": ""
   },
   "canule_guedel": {
    "nom": "Canule oropharyngée",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Patient inconscient"
   },
   "pls": {
    "nom": "Position latérale de sécurité",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Pas si suspicion rachis sans maintien"
   },
   "o2_mhc": {
    "nom": "Oxygène au masque haute concentration 15 L/min",
-   "niveau": "secouriste",
    "type": "geste",
    "note": ""
   },
   "bavu": {
    "nom": "Ventilation au BAVU",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Pression positive : aggrave un pneumothorax"
   },
   "iot": {
    "nom": "Intubation orotrachéale",
-   "niveau": "medecin",
    "type": "geste",
    "note": "Après induction (kétamine ou étomidate + célocurine)"
   },
   "cricothyroidotomie": {
    "nom": "Cricothyroïdotomie",
-   "niveau": "medecin",
    "type": "geste",
    "note": "Échec d'intubation, œdème laryngé"
   },
   "mce": {
    "nom": "Massage cardiaque externe",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "30:2 sans IOT, continu après IOT"
   },
   "defibrillation": {
    "nom": "Défibrillation (DSA ou manuel)",
-   "niveau": "secouriste",
    "type": "geste",
    "note": "Uniquement FV / TV sans pouls"
   },
   "vvp": {
    "nom": "Voie veineuse périphérique",
-   "niveau": "infirmier",
    "type": "geste",
    "note": "Prérequis à tout médicament IV"
   },
   "vio": {
    "nom": "Voie intra-osseuse",
-   "niveau": "infirmier",
    "type": "geste",
    "note": "Si VVP impossible"
   },
   "remplissage": {
    "nom": "Remplissage cristalloïdes (NaCl 0,9 % / Ringer lactate)",
-   "niveau": "infirmier",
    "type": "medicament",
    "note": "Hypotension permissive : TAS cible 80-90, PAM >= 80 si TC"
   },
   "transfusion": {
    "nom": "Transfusion (CGR / plasma)",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Selon configuration : certains SMUR en emportent"
   },
   "decontamination": {
    "nom": "Déshabillage / décontamination",
-   "niveau": "secouriste",
    "type": "geste",
    "note": ""
   },
   "bloc": {
    "nom": "Prise en charge hospitalière (bloc / déchocage)",
-   "niveau": "hopital",
    "type": "geste",
    "note": "Résolution définitive à l'arrivée à l'hôpital"
   },
   "adrenaline": {
    "nom": "Adrénaline",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "ACR : 1 mg IV/IO toutes les 4 min ; anaphylaxie : 0,5 mg IM"
   },
   "amiodarone": {
    "nom": "Amiodarone",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "FV/TV réfractaire : 300 mg après le 3e choc, 150 mg après le 5e"
   },
   "atropine": {
    "nom": "Atropine",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Bradycardie : 0,5 mg ; organophosphorés : 2 mg répétés jusqu'à assèchement bronchique"
   },
   "pralidoxime": {
    "nom": "Pralidoxime",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Neurotoxiques, en plus de l'atropine"
   },
   "acide_tranexamique": {
    "nom": "Acide tranexamique (Exacyl) 1 g IV",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Dans les 3 h suivant le trauma"
   },
   "noradrenaline": {
    "nom": "Noradrénaline",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Choc après remplissage, choc neurogénique"
   },
   "morphine": {
    "nom": "Morphine (titration 2-3 mg)",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Dépresseur respiratoire, hypotension ; antidote naloxone"
   },
   "ketamine": {
    "nom": "Kétamine",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Analgésie 0,15-0,3 mg/kg ou induction ; respecte l'hémodynamique"
   },
   "paracetamol": {
    "nom": "Paracétamol 1 g IV",
-   "niveau": "infirmier",
    "type": "medicament",
    "note": "Douleur modérée"
   },
   "meopa": {
    "nom": "MEOPA",
-   "niveau": "secouriste",
    "type": "medicament",
    "note": "Douleur modérée ; contre-indiqué si pneumothorax ou TC"
   },
   "midazolam": {
    "nom": "Midazolam",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Convulsions, sédation"
   },
   "osmotherapie": {
    "nom": "Osmothérapie (mannitol ou sérum salé hypertonique)",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Signes d'engagement"
   },
   "hydroxocobalamine": {
    "nom": "Hydroxocobalamine (Cyanokit) 5 g",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Intoxication aux fumées avec signes de gravité"
   },
   "salbutamol": {
    "nom": "Salbutamol aérosol",
-   "niveau": "infirmier",
    "type": "medicament",
    "note": "Bronchospasme"
   },
   "corticoides": {
    "nom": "Méthylprednisolone",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Anaphylaxie (2e intention), œdème"
   },
   "naloxone": {
    "nom": "Naloxone",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Surdosage morphinique"
   },
   "calcium": {
    "nom": "Chlorure / gluconate de calcium",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Hyperkaliémie (crush syndrome)"
   },
   "bicarbonate": {
    "nom": "Bicarbonate de sodium",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Hyperkaliémie, crush syndrome"
   },
   "antibioprophylaxie": {
    "nom": "Antibioprophylaxie (amoxicilline-acide clavulanique)",
-   "niveau": "medecin",
    "type": "medicament",
    "note": "Fracture ouverte, plaie abdominale"
   }
@@ -5636,11 +5582,6 @@
      "terrain",
      "hopital"
     ],
-    "niveau_min": "infirmier",
-    "mult_niveau": {
-     "medecin": 1.0,
-     "infirmier": 0.7
-    },
     "acquisition": 20,
     "lecture": 0,
     "efast": 60,
@@ -5680,8 +5621,6 @@
     "lieux": [
      "hopital"
     ],
-    "niveau_min": "infirmier",
-    "mult_niveau": {},
     "acquisition": 45,
     "lecture": 15,
     "patient_instable_ok": true,
@@ -5717,8 +5656,6 @@
     "lieux": [
      "hopital"
     ],
-    "niveau_min": "medecin",
-    "mult_niveau": {},
     "acquisition": 90,
     "lecture": 60,
     "patient_instable_ok": false,
@@ -5769,8 +5706,6 @@
     "lieux": [
      "hopital"
     ],
-    "niveau_min": "medecin",
-    "mult_niveau": {},
     "acquisition": 300,
     "lecture": 60,
     "patient_instable_ok": false,

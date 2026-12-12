@@ -10,24 +10,20 @@
 #  - Une blessure de zone "global" n'a d'image que pour les signes qui portent leur propre "zone".
 
 EXAMENS = {
- "echo": dict(nom="Échographie / eFAST", lieux=["terrain","hopital"], niveau_min="infirmier",
-              mult_niveau={"medecin":1.0,"infirmier":0.7}, acquisition=20, lecture=0, efast=60,
+ "echo": dict(nom="Échographie / eFAST", lieux=["terrain","hopital"], acquisition=20, lecture=0, efast=60,
               patient_instable_ok=True, metal_ok=True, distance_max=120,
               zones={"tete":["onsd"],"cou":["cou"],"thorax":["pericarde","pleural"],
                      "abdomen":["morison","splenorenal","pelvien"],"bassin":["pelvien"],"bras":["membre"],"jambe":["membre"]},
               note="Seul examen de terrain. Faisable pendant la réanimation. Dépend de l'opérateur."),
- "radio": dict(nom="Radiographie", lieux=["hopital"], niveau_min="infirmier", mult_niveau={},
-              acquisition=45, lecture=15, patient_instable_ok=True, metal_ok=True, distance_max=120,
+ "radio": dict(nom="Radiographie", lieux=["hopital"], acquisition=45, lecture=15, patient_instable_ok=True, metal_ok=True, distance_max=120,
               zones={"tete":["face"],"cou":["profil"],"thorax":["face"],"abdomen":["face"],"bassin":["face"],"bras":["face"],"jambe":["face"]},
               note="Salle de radio ou appareil mobile au déchocage. Patient couché : pneumothorax souvent manqué."),
- "scanner": dict(nom="Scanner (TDM injectée)", lieux=["hopital"], niveau_min="medecin", mult_niveau={},
-              acquisition=90, lecture=60, patient_instable_ok=False, metal_ok=True, distance_max=120,
+ "scanner": dict(nom="Scanner (TDM injectée)", lieux=["hopital"], acquisition=90, lecture=60, patient_instable_ok=False, metal_ok=True, distance_max=120,
               zones={"tete":["axial_haut","axial_base"],"cou":["sagittal"],"thorax":["axial_haut","axial_bas"],
                      "abdomen":["axial_haut","axial_bas"],"bassin":["axial"],"bras":["coronal"],"jambe":["coronal"]},
               fenetres=["parenchyme","os","poumon"], bodyscan=["tete","cou","thorax","abdomen","bassin"],
               note="Examen de référence du polytraumatisé stabilisé (TAS >= 90)."),
- "irm": dict(nom="IRM", lieux=["hopital"], niveau_min="medecin", mult_niveau={},
-              acquisition=300, lecture=60, patient_instable_ok=False, metal_ok=False, distance_max=120,
+ "irm": dict(nom="IRM", lieux=["hopital"], acquisition=300, lecture=60, patient_instable_ok=False, metal_ok=False, distance_max=120,
               zones={"tete":["axial"],"cou":["sagittal"],"thorax":["sagittal"],"abdomen":["sagittal"],"bras":["coronal"],"jambe":["coronal"]},
               note="Thorax et abdomen : seul le rachis et la moelle sont lus. Refusée si métal (projectile, éclats)."),
 }

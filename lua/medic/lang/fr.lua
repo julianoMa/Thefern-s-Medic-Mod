@@ -103,7 +103,7 @@ MEDIC.Langues.fr = {
     err_pls_mce = "Impossible pendant le massage.", err_abord_vvp = "Pas de voie veineuse.", err_abord_vio = "Pas d'abord intra-osseux.",
     err_po = "Voie orale impossible : patient pas assez conscient.", err_inh = "Le patient ne respire pas.",
     err_electrodes = "Posez d'abord les électrodes.", err_img_appareil = "Pas d'appareil à portée du patient.",
-    err_img_zone = "Zone non explorable par cet examen.", err_img_niveau = "Échographie réservée aux soignants formés.",
+    err_img_zone = "Zone non explorable par cet examen.",
     err_img_instable = "Patient instable : pas de %s.", err_img_metal = "IRM refusée : corps étranger métallique.",
     -- ressenti du blessé
     res_douleur = "Douleur vive : %s", res_douleur_atroce = "Douleur atroce : %s", res_saigne = "Vous saignez abondamment (%s)",

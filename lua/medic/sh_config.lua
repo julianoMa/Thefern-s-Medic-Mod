@@ -90,9 +90,6 @@ C.CapacitesArmes = {
 }
 -- Mode du défibrillateur du sac : "manuel" (manuel + DAE) ou "dae" (DAE seulement).
 C.DefibSac = "manuel"
--- Niveau de l'opérateur pour l'échographie (sensibilité) : "medecin" ou "infirmier".
--- Vous pouvez brancher vos métiers via le hook MEDIC_NiveauOperateur (voir README).
-C.NiveauParDefaut = "medecin"
 
 ---------------------------------------------------------------------------
 -- Imagerie

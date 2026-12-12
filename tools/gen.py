@@ -20,7 +20,7 @@ def lua(v, ind=0):
     if isinstance(v,(int,float)): return repr(v)
     return json.dumps(v, ensure_ascii=False)
 
-tx = {k: dict(nom=a, niveau=b, type=c, note=d) for k,(a,b,c,d) in data.TX.items()}
+tx = {k: dict(nom=a, type=c, note=d) for k,(a,c,d) in data.TX.items()}
 mech = {k: dict(drapeaux=a, degat_ref=b, repartition=c, nb_zones=d) for k,(a,b,c,d) in data.MECH.items()}
 inj = {}
 for k,v in data.INJ.items():

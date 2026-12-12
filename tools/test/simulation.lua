@@ -190,22 +190,22 @@ local function verifier(cond, msg) verifs = verifs + 1 if not cond then echecs =
 
 ------------------------------------------------------------------------
 print("\n== Scénario 1 : balle dans le thorax, pneumothorax, exsufflation")
-local medecin = nouveauJoueur("Medecin", 1)
-medecin.arme = sac
+local soignant = nouveauJoueur("Soignant", 1)
+soignant.arme = sac
 local bless = nouveauJoueur("Blesse", 2)
-medecin.pos = Vector(60, 0, 0)
+soignant.pos = Vector(60, 0, 0)
 bless.MedicLastHit = { hg = HITGROUP_CHEST, t = now }
 hook.Run("EntityTakeDamage", bless, degats(30, DMG_BULLET, Vector(100, -10, 40)))
 MEDIC.AjouterBlessure(bless, { blessure = "pneumothorax_simple", zone = "thorax", cote = "D", mecanisme = "BALLE" })
 liste(bless)
 avancer(30) etat(bless, "30 s après le tir")
-geste(medecin, bless, "scope") avancer(10)
-geste(medecin, bless, "o2_mhc") avancer(6)
-examen(medecin, bless, "ventilation") avancer(7)
+geste(soignant, bless, "scope") avancer(10)
+geste(soignant, bless, "o2_mhc") avancer(6)
+examen(soignant, bless, "ventilation") avancer(7)
 local c = MEDIC.Etat(bless).constats[1]
 verifier(c and #c.l > 0, "bilan ventilation produit des constats")
 for _, l in ipairs(c and c.l or {}) do print("      > " .. l) end
-geste(medecin, bless, "exsufflation_aiguille", "thorax", "D") avancer(12)
+geste(soignant, bless, "exsufflation_aiguille", "thorax", "D") avancer(12)
 verifier(not MEDIC.APlaie(MEDIC.Etat(bless), "pneumothorax_simple", true), "pneumothorax guéri par exsufflation")
 etat(bless, "après exsufflation")
 
@@ -217,9 +217,9 @@ MEDIC.AjouterBlessure(b2, { blessure = "hemorragie_arterielle", zone = "jambe", 
 avancer(240) etat(b2, "4 min sans soin")
 local perteAvant = MEDIC.Etat(b2).perte_pct
 verifier(perteAvant > 15, "perte sanguine significative sans garrot (" .. math.floor(perteAvant) .. " %)")
-geste(medecin, b2, "garrot", "jambe", "G") avancer(10)
-geste(medecin, b2, "vvp", "bras", "D") avancer(14)
-medoc(medecin, b2, "remplissage", 2, "IV") avancer(8)
+geste(soignant, b2, "garrot", "jambe", "G") avancer(10)
+geste(soignant, b2, "vvp", "bras", "D") avancer(14)
+medoc(soignant, b2, "remplissage", 2, "IV") avancer(8)
 local v1 = MEDIC.Etat(b2).volume
 avancer(120) etat(b2, "garrot + remplissage")
 verifier(MEDIC.Etat(b2).volume >= v1 - 5, "le garrot stoppe la perte et le soluté remonte le volume")
@@ -231,18 +231,18 @@ b3.pos = Vector(60, -10, 0)
 MEDIC.DeclencherACR(b3, "FV")
 avancer(2) etat(b3, "FV")
 verifier(MEDIC.Etat(b3).acr ~= nil, "patient en ACR")
-geste(medecin, b3, "electrodes_defib") avancer(7)
-geste(medecin, b3, "vio", "jambe", "D") avancer(9)
+geste(soignant, b3, "electrodes_defib") avancer(7)
+geste(soignant, b3, "vio", "jambe", "D") avancer(9)
 local racs = false
 for cycle = 1, 6 do
   if not MEDIC.Etat(b3).acr then racs = true break end
-  geste(medecin, b3, "mce") avancer(60)
-  action(medecin, 6, b3, 6) -- arrêt du massage
-  defib(medecin, b3, 5) -- mode DAE
-  defib(medecin, b3, 1) avancer(6)
-  defib(medecin, b3, 3) avancer(1)
-  if cycle == 2 then medoc(medecin, b3, "adrenaline", 1, "IO") avancer(7) end
-  if cycle == 3 then medoc(medecin, b3, "amiodarone", 1, "IO") avancer(7) end
+  geste(soignant, b3, "mce") avancer(60)
+  action(soignant, 6, b3, 6) -- arrêt du massage
+  defib(soignant, b3, 5) -- mode DAE
+  defib(soignant, b3, 1) avancer(6)
+  defib(soignant, b3, 3) avancer(1)
+  if cycle == 2 then medoc(soignant, b3, "adrenaline", 1, "IO") avancer(7) end
+  if cycle == 3 then medoc(soignant, b3, "amiodarone", 1, "IO") avancer(7) end
   etat(b3, "cycle " .. cycle)
 end
 racs = racs or not MEDIC.Etat(b3).acr
@@ -253,13 +253,13 @@ print("\n== Scénario 4 : morphine en surdosage, naloxone")
 local b4 = nouveauJoueur("Morphine", 5)
 b4.pos = Vector(60, 20, 0)
 MEDIC.AjouterBlessure(b4, { blessure = "fracture_femur", zone = "jambe", cote = "D", mecanisme = "CHUTE" })
-geste(medecin, b4, "vvp", "bras", "G") avancer(14)
-if not MEDIC.ADispositif(MEDIC.Etat(b4), "vvp") then geste(medecin, b4, "vvp", "bras", "G") avancer(14) end
+geste(soignant, b4, "vvp", "bras", "G") avancer(14)
+if not MEDIC.ADispositif(MEDIC.Etat(b4), "vvp") then geste(soignant, b4, "vvp", "bras", "G") avancer(14) end
 avancer(10) etat(b4, "fémur")
-for _ = 1, 6 do medoc(medecin, b4, "morphine", 2, "IV") avancer(7) end
+for _ = 1, 6 do medoc(soignant, b4, "morphine", 2, "IV") avancer(7) end
 avancer(150) etat(b4, "6 x 5 mg de morphine")
 verifier(MEDIC.Etat(b4).vit.fr < 12, "dépression respiratoire sous morphine")
-medoc(medecin, b4, "naloxone", 2, "IV") avancer(60) etat(b4, "après naloxone")
+medoc(soignant, b4, "naloxone", 2, "IV") avancer(60) etat(b4, "après naloxone")
 
 ------------------------------------------------------------------------
 print("\n== Scénario 5 : explosion (plusieurs zones), imagerie scanner")
@@ -301,22 +301,22 @@ local b8 = nouveauJoueur("Bloc", 9)
 b8.pos = Vector(60, 50, 0)
 MEDIC.AjouterBlessure(b8, { blessure = "pneumothorax_ouvert", zone = "thorax", cote = "G", mecanisme = "ARME_BLANCHE" })
 MEDIC.AjouterBlessure(b8, { blessure = "lesion_rate", zone = "abdomen", cote = "G", mecanisme = "CONTONDANT" })
-for ex in pairs(MEDIC.Examens) do examen(medecin, b8, ex) avancer(8) end
+for ex in pairs(MEDIC.Examens) do examen(soignant, b8, ex) avancer(8) end
 verifier(#MEDIC.Etat(b8).constats >= 10, "tous les examens enregistrés (" .. #MEDIC.Etat(b8).constats .. ")")
-geste(medecin, b8, "iot") avancer(26)
+geste(soignant, b8, "iot") avancer(26)
 verifier(not MEDIC.ADispositif(MEDIC.Etat(b8), "iot"), "intubation refusée chez un patient conscient")
-geste(medecin, b8, "pansement_3_cotes", "thorax", "G") avancer(9)
+geste(soignant, b8, "pansement_3_cotes", "thorax", "G") avancer(9)
 verifier(MEDIC.APlaie(MEDIC.Etat(b8), "pneumothorax_simple", true) ~= nil, "plaie soufflante transformée en pneumothorax simple")
-geste(medecin, b8, "vio", "jambe", "G") avancer(9)
-medoc(medecin, b8, "acide_tranexamique", 1, "IO") avancer(70)
-medoc(medecin, b8, "noradrenaline", 2, "IO") avancer(70)
+geste(soignant, b8, "vio", "jambe", "G") avancer(9)
+medoc(soignant, b8, "acide_tranexamique", 1, "IO") avancer(70)
+medoc(soignant, b8, "noradrenaline", 2, "IO") avancer(70)
 etat(b8, "PSE noradrénaline")
-action(medecin, 3, b8, 3, "pse:noradrenaline") avancer(4)
-medoc(medecin, b8, "ketamine", 3, "IO") avancer(40)
+action(soignant, 3, b8, 3, "pse:noradrenaline") avancer(4)
+medoc(soignant, b8, "ketamine", 3, "IO") avancer(40)
 etat(b8, "induction kétamine")
-geste(medecin, b8, "iot") avancer(26)
+geste(soignant, b8, "iot") avancer(26)
 APPAREILS = { { GetClass = function() return "medic_bloc" end, GetPos = function() return Vector(0, 0, 0) end, IsValid = function() return true end } }
-geste(medecin, b8, "bloc") avancer(62)
+geste(soignant, b8, "bloc") avancer(62)
 verifier(not MEDIC.APlaie(MEDIC.Etat(b8), "lesion_rate", true), "lésion de la rate opérée au bloc")
 local layers, crs = IM.Compute(b8, "radio", "thorax", 1)
 print("    radio thorax : " .. #layers .. " calque(s) — " .. table.concat(crs, " | "))
@@ -326,7 +326,7 @@ local k = 0
 local args = { MEDIC.Imaging.IndexOf(IM.ExamIds, "echo"), 3, 3, 4, 5 }
 net.ReadEntity = function() return b8 end
 net.ReadUInt = function() k = k + 1 return args[k] end
-recv.MEDIC_ImgRequest(0, medecin) avancer(70)
+recv.MEDIC_ImgRequest(0, soignant) avancer(70)
 verifier(MEDIC.Etat(b8).journal[#MEDIC.Etat(b8).journal].t:find("chographie") ~= nil, "eFAST réalisée et notée au journal")
 MEDIC.Reinitialiser(b8)
 verifier(#MEDIC.Etat(b8).blessures == 0, "réinitialisation")
