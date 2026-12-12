@@ -138,7 +138,7 @@ if SERVER then
 
   local function send(ply, patient, exam, res)
     net.Start("MEDIC_ImgResult")
-    net.WriteString(patient:Nick())
+    net.WriteString(MEDIC.Nom(patient))
     net.WriteUInt(indexOf(IM.ExamIds, exam), 3)
     net.WriteUInt(#res, 3)
     local show = C.ImagerieCompteRendu
@@ -179,7 +179,7 @@ if SERVER then
     local delai = (#valides > 1 and E.efast) or (E.acquisition * #valides)
     delai = (delai + E.lecture) * echelle
     local function terminer()
-      if not (IsValid(ply) and IsValid(patient) and patient:Alive()) then return end
+      if not (IsValid(ply) and MEDIC.EnVie(patient)) then return end
       if ply:GetPos():Distance(MEDIC.PosPatient(patient)) > (E.distance_max + C.DistanceAppareil) * 2 then return MEDIC.Message(ply, "err_interrompu") end
       local res = {}
       for _, z in ipairs(valides) do

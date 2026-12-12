@@ -32,6 +32,7 @@ server("sv_ragdoll.lua")
 server("sv_soins.lua")
 server("sv_reseau.lua")
 server("sv_admin.lua")
+server("sv_test.lua")
 
 client("cl_reseau.lua")
 client("cl_polices.lua")
@@ -39,6 +40,7 @@ client("cl_scope.lua")
 client("cl_menu.lua")
 client("cl_victime.lua")
 client("cl_hud.lua")
+client("cl_test.lua")
 
 if SERVER then
   -- Ressources : Workshop si l'ID est configuré, sinon téléchargement direct des fichiers

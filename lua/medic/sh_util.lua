@@ -142,10 +142,30 @@ function MEDIC.EstAdmin(ply)
   return MEDIC.Config.GroupesAdmin[ply:GetUserGroup()] == true or ply:IsSuperAdmin()
 end
 
--- Retrouve le patient (joueur) derrière une entité (joueur ou ragdoll)
+-- Patients non-joueurs : mannequins de test (ragdolls marqués)
+function MEDIC.EstMannequin(e) return IsValid(e) and e:GetNWBool("MedicMannequin", false) end
+function MEDIC.Nom(e)
+  if not IsValid(e) then return "?" end
+  if e:IsPlayer() then return e:Nick() end
+  return e:GetNWString("MedicNom", "Mannequin")
+end
+function MEDIC.EnVie(e)
+  if not IsValid(e) then return false end
+  if e:IsPlayer() then return e:Alive() end
+  return MEDIC.EstMannequin(e) and not e:GetNWBool("MedicMort", false)
+end
+-- Corps physique au sol d'un patient (ragdoll du joueur inconscient, ou le mannequin lui-même)
+function MEDIC.CorpsDe(e)
+  if not IsValid(e) then return nil end
+  if e:IsPlayer() then return IsValid(e.MedicRag) and e.MedicRag or nil end
+  return e
+end
+
+-- Retrouve le patient derrière une entité (joueur, son ragdoll, ou mannequin)
 function MEDIC.PatientDe(ent)
   if not IsValid(ent) then return nil end
   if ent:IsPlayer() then return ent end
+  if MEDIC.EstMannequin(ent) then return ent end
   local o = ent:GetNWEntity("MedicProprio")
   if IsValid(o) and o:IsPlayer() then return o end
   return nil

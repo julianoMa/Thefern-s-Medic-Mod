@@ -62,6 +62,22 @@ util = {
   TraceHull = function(t) return { HitPos = t.endpos } end, IsValidModel = function() return true end,
 }
 concommand = { Add = function() end }
+undo = { Create = function() end, AddEntity = function() end, SetPlayer = function() end, Finish = function() end }
+game = { GetWorld = function() return NULL end }
+function DamageInfo()
+  local d = {}
+  function d:SetDamage(m) self.m = m end
+  function d:SetDamageType(t) self.t = t end
+  function d:SetDamagePosition(p) self.pos = p end
+  function d:SetAttacker() end function d:SetInflictor() end function d:SetDamageForce() end
+  function d:GetDamage() return self.m end
+  function d:IsDamageType(f) return bit.band(self.t, f) ~= 0 end
+  function d:GetDamagePosition() return self.pos end
+  function d:GetAttacker() return nil end
+  function d:IsExplosionDamage() return bit.band(self.t, DMG_BLAST) ~= 0 end
+  function d:ScaleDamage(k) self.m = self.m * k end
+  return d
+end
 os.date = os.date
 DMG_GENERIC, DMG_CRUSH, DMG_BULLET, DMG_SLASH, DMG_BURN, DMG_VEHICLE, DMG_FALL, DMG_BLAST, DMG_CLUB, DMG_SHOCK, DMG_SONIC = 0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512
 DMG_ENERGYBEAM, DMG_DROWN, DMG_PARALYZE, DMG_NERVEGAS, DMG_POISON, DMG_RADIATION, DMG_ACID, DMG_SLOWBURN = 1024, 16384, 32768, 65536, 131072, 262144, 1048576, 2097152
@@ -123,6 +139,11 @@ ents = {
     function e:GetClass() return self.cls end
     function e:GetPhysicsObjectCount() return 0 end
     function e:IsPlayer() return false end
+    function e:EntIndex() return 500 end
+    function e:WorldSpaceCenter() return self.pos end
+    function e:GetRight() return Vector(0, -1, 0) end
+    function e:LookupBone() return nil end
+    function e:TakeDamageInfo(d) hook.Run("EntityTakeDamage", self, d) end
     return e
   end,
   FindInSphere = function() return APPAREILS or {} end,
@@ -330,5 +351,23 @@ recv.MEDIC_ImgRequest(0, soignant) avancer(70)
 verifier(MEDIC.Etat(b8).journal[#MEDIC.Etat(b8).journal].t:find("chographie") ~= nil, "eFAST réalisée et notée au journal")
 MEDIC.Reinitialiser(b8)
 verifier(#MEDIC.Etat(b8).blessures == 0, "réinitialisation")
+------------------------------------------------------------------------
+print("\n== Scénario 9 : mannequin de test (patient non joueur)")
+local m = MEDIC.CreerMannequin(Vector(60, 60, 0), Angle(0, 0, 0), nil)
+verifier(MEDIC.EstMannequin(m) and MEDIC.EnVie(m), "mannequin créé et vivant")
+MEDIC.SimulerDegats(m, soignant, "balle", 40, "thorax")
+MEDIC.SimulerDegats(m, soignant, "explosion", 50, nil)
+liste(m)
+verifier(#MEDIC.Etat(m).blessures > 0, "les dégâts simulés blessent le mannequin")
+avancer(20) etat(m, "mannequin")
+geste(soignant, m, "scope") avancer(10)
+examen(soignant, m, "circulation") avancer(7)
+verifier(#MEDIC.Etat(m).constats > 0, "bilan possible sur le mannequin")
+MEDIC.DeclencherACR(m, "ASYSTOLIE")
+MEDIC.Etat(m).incompatible = true
+avancer(700)
+verifier(not MEDIC.EnVie(m), "le mannequin peut mourir")
+MEDIC.Reinitialiser(m)
+verifier(MEDIC.EnVie(m), "le mannequin peut être réinitialisé")
 print(string.format("\nVérifications : %d, échecs : %d, erreurs Lua : %d", verifs, echecs, ERREURS or 0))
 os.exit((echecs == 0 and (ERREURS or 0) == 0) and 0 or 1)

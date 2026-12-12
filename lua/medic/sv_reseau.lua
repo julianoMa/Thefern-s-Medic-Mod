@@ -42,7 +42,7 @@ end
 local function fiche(patient)
   local P = MEDIC.Etat(patient)
   local f = {
-    nom = patient:Nick(), sol = IsValid(patient.MedicRag), version = P.version,
+    nom = MEDIC.Nom(patient), sol = IsValid(MEDIC.CorpsDe(patient)), version = P.version,
     disp = {}, cont = {}, saign = {}, pse = {}, perfs = {},
     journal = P.journal, constats = P.constats,
     defib = { mode = P.defib.mode, e = P.defib.energie, ch = P.defib.charge, enc = P.defib.en_charge,
@@ -126,7 +126,7 @@ hook.Add("Think", "MEDIC_Reseau", function()
   for _, ply in ipairs(player.GetAll()) do
     local patient = ply.MedicFiche
     if patient then
-      if not IsValid(patient) or not patient:Alive() or ply:GetPos():Distance(MEDIC.PosPatient(patient)) > C.DistanceSoin + 200 then
+      if not MEDIC.EnVie(patient) or ply:GetPos():Distance(MEDIC.PosPatient(patient)) > C.DistanceSoin + 200 then
         ply.MedicFiche = nil
         net.Start("MEDIC_Fiche") net.WriteEntity(NULL) net.WriteUInt(0, 16) net.Send(ply)
       else

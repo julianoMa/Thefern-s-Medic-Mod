@@ -46,7 +46,7 @@ hook.Add("HUDPaint", "MEDIC_HUD", function()
     if S and now - (S.recu or 0) < 3 then
       local x0, y0 = 20, h * 0.4
       draw.RoundedBox(6, x0, y0, 230, 150, Color(5, 8, 10, 220))
-      draw.SimpleText(p:Nick(), "MedicPetit", x0 + 8, y0 + 4, Color(200, 200, 200))
+      draw.SimpleText(MEDIC.Nom(p), "MedicPetit", x0 + 8, y0 + 4, Color(200, 200, 200))
       local fcTxt = (S.rythme == "FV" or S.rythme == "ASYSTOLIE") and "---" or tostring(S.fc)
       draw.SimpleText(L("sc_fc") .. " " .. fcTxt, "MedicMoyen", x0 + 8, y0 + 24, Color(60, 255, 90))
       draw.SimpleText("SpO2 " .. (S.scope and (S.spo2 or "?") or "-"), "MedicMoyen", x0 + 8, y0 + 50, Color(60, 220, 255))
@@ -64,8 +64,9 @@ hook.Add("HUDPaint", "MEDIC_HUD", function()
   if IsValid(wep) and MEDIC.Config.CapacitesArmes[wep:GetClass()] and not IsValid(MEDIC.Menu) then
     local tr = ply:GetEyeTrace()
     local e = tr.Entity
-    if IsValid(e) and (e:IsPlayer() or IsValid(e:GetNWEntity("MedicProprio"))) and tr.HitPos:Distance(ply:GetShootPos()) < MEDIC.Config.DistanceSoin then
-      local nom = e:IsPlayer() and e:Nick() or e:GetNWEntity("MedicProprio"):Nick()
+    local pat = MEDIC.PatientDe(e)
+    if IsValid(pat) and tr.HitPos:Distance(ply:GetShootPos()) < MEDIC.Config.DistanceSoin then
+      local nom = MEDIC.Nom(pat)
       draw.SimpleText(L("aide_prendre", nom), "MedicNormal", w / 2, h / 2 + 30, Color(255, 255, 255, 220), TEXT_ALIGN_CENTER)
     end
   end

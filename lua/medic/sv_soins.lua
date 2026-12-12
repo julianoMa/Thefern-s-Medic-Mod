@@ -29,8 +29,8 @@ end
 
 function MEDIC.PeutAgir(soignant, patient, cap)
   if not (IsValid(soignant) and soignant:Alive()) or IsValid(soignant.MedicRag) then return false end
-  if not (IsValid(patient) and patient:IsPlayer() and patient:Alive()) then return false end
-  if soignant:GetPos():Distance(MEDIC.PosPatient(patient)) > C.DistanceSoin + (IsValid(patient.MedicRag) and 40 or 0) then
+  if not MEDIC.EnVie(patient) then return false end
+  if soignant:GetPos():Distance(MEDIC.PosPatient(patient)) > C.DistanceSoin + (IsValid(MEDIC.CorpsDe(patient)) and 40 or 0) then
     return false, "err_distance"
   end
   if soignant == patient and not C.AutoSoin[cap] then return false, "err_auto" end
@@ -63,7 +63,7 @@ hook.Add("Think", "MEDIC_Actions", function()
     local A = ply.MedicAction
     if A then
       local p = A.patient
-      if not IsValid(p) or not p:Alive() or not ply:Alive() or ply:GetPos():Distance(A.pos) > 50 then
+      if not MEDIC.EnVie(p) or not ply:Alive() or ply:GetPos():Distance(A.pos) > 50 then
         finAction(ply)
         MEDIC.Message(ply, "err_interrompu")
       elseif now >= A.fin then
@@ -98,7 +98,7 @@ timer.Create("MEDIC_Continus", 0.5, 0, function()
     local c = ply.MedicContinu
     if c then
       local p = c.patient
-      if not IsValid(p) or not p:Alive() or not ply:Alive() or IsValid(ply.MedicRag)
+      if not MEDIC.EnVie(p) or not ply:Alive() or IsValid(ply.MedicRag)
         or ply:GetPos():Distance(MEDIC.PosPatient(p)) > C.DistanceSoin + 40 then
         MEDIC.StopContinu(ply)
       else
@@ -443,7 +443,7 @@ function MEDIC.Examiner(patient, ex, soignant)
   elseif ex == "temperature" then
     add(L("temp_val", string.format("%.1f", V.temp)))
   elseif ex == "glycemie" then
-    add(L("glyc_val", string.format("%.2f", 0.9 + (patient:UserID() % 30) / 100)))
+    add(L("glyc_val", string.format("%.2f", 0.9 + (MEDIC.IdPatient(patient) % 30) / 100)))
   elseif ex == "douleur" then
     if V.gcs < 13 then add(L("eva_impossible")) else add(L("eva_val", math.Clamp(math.Round(V.douleur + math.random(-1, 1)), 0, 10))) end
   elseif ex == "brulures" then
@@ -479,7 +479,7 @@ end
 
 timer.Create("MEDIC_PNI", 1, 0, function()
   local now = CurTime()
-  for _, ply in ipairs(player.GetAll()) do
+  for _, ply in ipairs(MEDIC.Patients()) do
     local P = ply.Medic
     if P and MEDIC.ADispositif(P, "scope") then
       if P.pni_fin and now >= P.pni_fin then

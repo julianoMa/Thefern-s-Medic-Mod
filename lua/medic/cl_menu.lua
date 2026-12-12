@@ -354,9 +354,7 @@ end
 -- Fenêtre principale
 ---------------------------------------------------------------------------
 function MEDIC.OuvrirMenu(ent)
-  local patient = ent
-  if not IsValid(patient) then return end
-  if not patient:IsPlayer() then patient = ent:GetNWEntity("MedicProprio") end
+  local patient = MEDIC.PatientDe(ent)
   if not IsValid(patient) then return end
   if IsValid(MEDIC.Menu) then MEDIC.Menu:Remove() end
   MEDIC.Ouvrir(patient)
@@ -369,7 +367,7 @@ function MEDIC.OuvrirMenu(ent)
   fr:MakePopup()
   fr.Paint = function(self, w, h)
     draw.RoundedBox(6, 0, 0, w, h, COUL.fond)
-    draw.SimpleText(L("fiche_titre", patient:IsValid() and patient:Nick() or "?"), "MedicTitre", 12, 6, COUL.texte)
+    draw.SimpleText(L("fiche_titre", MEDIC.Nom(patient)), "MedicTitre", 12, 6, COUL.texte)
     local f = MEDIC.Fiche
     if f and f.transport then draw.SimpleText(L("transport_par", f.transport), "MedicNormal", 420, 12, COUL.jaune) end
   end
@@ -401,7 +399,7 @@ function MEDIC.OuvrirMenu(ent)
   if peut("echo") then sheet:AddSheet(L("onglet_imagerie"), ongletImagerie(sheet, patient), "icon16/image.png") end
   sheet:AddSheet(L("onglet_journal"), ongletJournal(sheet), "icon16/book.png")
   fr.Think = function()
-    if not IsValid(patient) or not patient:Alive() then fr:Remove() end
+    if not MEDIC.EnVie(patient) then fr:Remove() end
   end
 end
 
@@ -424,7 +422,7 @@ net.Receive("MEDIC_Appareil", function()
   local choisi = patients[1]
   local lst = vgui.Create("DListView", fr)
   lst:Dock(LEFT) lst:SetWide(200) lst:AddColumn(L("patient"))
-  for _, p in ipairs(patients) do if IsValid(p) then lst:AddLine(p:Nick()).P = p end end
+  for _, p in ipairs(patients) do if IsValid(p) then lst:AddLine(MEDIC.Nom(p)).P = p end end
   lst.OnRowSelected = function(_, _, line) choisi = line.P end
   local d = vgui.Create("DScrollPanel", fr) d:Dock(FILL) d:DockMargin(8, 0, 0, 0)
   if exam == "bloc" then

@@ -318,7 +318,7 @@ function MEDIC.TickPatient(ply, P, dt)
   local immobile = flags.immobile or flags.paralysie
   ply:SetNWBool("MedicInconscient", inconscient)
   ply:SetNWBool("MedicACR", P.acr ~= nil)
-  if C.Ragdoll then
+  if C.Ragdoll and ply:IsPlayer() then
     if (inconscient or immobile) and not IsValid(ply.MedicRag) then
       MEDIC.MettreAuSol(ply)
     elseif not inconscient and not immobile and IsValid(ply.MedicRag) and not P.transport then
@@ -327,7 +327,7 @@ function MEDIC.TickPatient(ply, P, dt)
     end
   end
 
-  if C.SyncPV and (C.MultDegatsPV or 0) == 0 then
+  if C.SyncPV and (C.MultDegatsPV or 0) == 0 and ply:IsPlayer() then
     local hp = 100 - perte * 1.6 - (15 - V.gcs) * 3 - dl
     if P.acr then hp = 1 end
     ply:SetHealth(clamp(math.Round(hp), 1, ply:GetMaxHealth()))
@@ -359,14 +359,14 @@ hook.Add("Think", "MEDIC_Physio", function()
   if now < prochain then return end
   local dt = C.Tick or 1
   prochain = now + dt
-  for _, ply in ipairs(player.GetAll()) do
-    if ply:Alive() and ply.Medic then
+  for _, ply in ipairs(MEDIC.Patients()) do
+    if MEDIC.EnVie(ply) and ply.Medic then
       local P = ply.Medic
       if actif(P) then
         local ok, err = pcall(MEDIC.TickPatient, ply, P, dt)
         if not ok then ErrorNoHalt("[Medic] " .. tostring(err) .. "\n") end
       end
-      MEDIC.EnvoyerVictime(ply)
+      if ply:IsPlayer() then MEDIC.EnvoyerVictime(ply) end
     end
   end
 end)

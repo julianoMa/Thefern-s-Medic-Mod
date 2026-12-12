@@ -99,6 +99,11 @@ function MEDIC.Deces(ply, raison)
   if P.mort then return end
   P.mort = true
   hook.Run("MEDIC_Deces", ply, raison)
+  if not ply:IsPlayer() then
+    ply:SetNWBool("MedicMort", true)
+    ply:SetColor(Color(120, 120, 140))
+    return
+  end
   if IsValid(ply.MedicRag) then
     local pos = ply.MedicRag:GetPos()
     MEDIC.Relever(ply, true)
@@ -226,8 +231,9 @@ function MEDIC.DefibChoc(ply, soignant)
   for k, c in pairs(P.continus) do if c.tx == "mce" then P.continus[k] = nil end end
   MEDIC.Journal(ply, MEDIC.L("j_choc", J, F.sync and " (synchro)" or ""), soignant)
   ply:EmitSound("medic/choc.wav", 70)
-  if IsValid(ply.MedicRag) then
-    local phys = ply.MedicRag:GetPhysicsObjectNum(1)
+  local corps = MEDIC.CorpsDe(ply)
+  if IsValid(corps) then
+    local phys = corps:GetPhysicsObjectNum(1)
     if IsValid(phys) then phys:ApplyForceCenter(Vector(0, 0, 9000)) end
   end
   if A and R.choquable then

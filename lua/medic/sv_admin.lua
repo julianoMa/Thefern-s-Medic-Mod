@@ -9,10 +9,10 @@
 MEDIC = MEDIC or {}
 
 local function cible(ply, nom)
-  if not nom or nom == "" then return IsValid(ply) and (ply:GetEyeTrace().Entity:IsPlayer() and ply:GetEyeTrace().Entity or MEDIC.PatientDe(ply:GetEyeTrace().Entity) or ply) end
+  if not nom or nom == "" then return IsValid(ply) and (MEDIC.PatientDe(ply:GetEyeTrace().Entity) or ply) end
   nom = string.lower(nom)
-  for _, p in ipairs(player.GetAll()) do
-    if string.find(string.lower(p:Nick()), nom, 1, true) then return p end
+  for _, p in ipairs(MEDIC.Patients()) do
+    if string.find(string.lower(MEDIC.Nom(p)), nom, 1, true) then return p end
   end
 end
 
@@ -31,8 +31,8 @@ cmd("medic_soigner", function(ply, args)
   local p = cible(ply, args[1])
   if not IsValid(p) then return rep(ply, "Joueur introuvable") end
   MEDIC.Reinitialiser(p)
-  p:SetHealth(p:GetMaxHealth())
-  rep(ply, "[Medic] " .. p:Nick() .. " soigné.")
+  if p:IsPlayer() then p:SetHealth(p:GetMaxHealth()) end
+  rep(ply, "[Medic] " .. MEDIC.Nom(p) .. " soigné.")
 end)
 
 cmd("medic_blesser", function(ply, args)
@@ -43,7 +43,7 @@ cmd("medic_blesser", function(ply, args)
   local p = cible(ply, cote and args[4] or args[3])
   if not IsValid(p) then return rep(ply, "Joueur introuvable") end
   MEDIC.AjouterBlessure(p, { blessure = id, zone = zone, cote = cote, mecanisme = "CONTONDANT", degats = 30 })
-  rep(ply, "[Medic] " .. id .. " -> " .. p:Nick())
+  rep(ply, "[Medic] " .. id .. " -> " .. MEDIC.Nom(p))
 end)
 
 cmd("medic_acr", function(ply, args)
@@ -60,7 +60,7 @@ cmd("medic_etat", function(ply, args)
   local P = MEDIC.Etat(p)
   local V = P.vit
   rep(ply, string.format("[Medic] %s  vol %d ml (-%d %%)  FC %d  TA %d/%d  FR %d  SpO2 %d  T %.1f  GCS %d  EVA %d  rythme %s%s",
-    p:Nick(), P.volume, P.perte_pct or 0, V.fc, V.tas, V.tad, V.fr, V.spo2, V.temp, V.gcs, V.douleur, V.rythme, P.acr and " (ACR)" or ""))
+    MEDIC.Nom(p), P.volume, P.perte_pct or 0, V.fc, V.tas, V.tad, V.fr, V.spo2, V.temp, V.gcs, V.douleur, V.rythme, P.acr and " (ACR)" or ""))
   for _, inst in ipairs(P.blessures) do
     local pend = {}
     for _, x in ipairs(inst.pending) do pend[#pend + 1] = x.id .. " " .. math.Round(x.reste) .. "s" end

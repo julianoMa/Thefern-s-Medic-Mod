@@ -18,6 +18,28 @@ Uniquement le système de soin : pas de véhicules, pas de grades, pas de rôles
 4. Images et sons : sans ID Workshop configuré, le serveur les envoie aux clients (`resource.AddSingleFile`).
    Pour un serveur public, publiez le contenu sur le Workshop et mettez son ID dans `MEDIC.Config.WorkshopID`.
 
+## Tester en solo
+
+1. Copiez le dossier de l'addon dans `steamapps/common/GarrysMod/garrysmod/addons/` (le dossier doit
+   contenir directement `lua/`, `materials/`, `sound/`).
+2. Lancez Garry's Mod, *Nouvelle partie*, carte `gm_construct`, mode Sandbox, 1 joueur.
+3. Ouvrez le menu Q > onglet **Utilitaires** > **Medic Mod** > **Banc de test**
+   (ou tapez `medic_test` dans la console, touche `²`).
+4. Cliquez **Me donner le sac d'intervention** puis **Créer un mannequin devant moi**.
+   Le mannequin est aussi dans le menu Q > Entités > *Medic Mod* > *Mannequin de test*.
+5. Visez le mannequin et blessez-le : choisissez une blessure (zone, côté) et **Infliger**, ou un type de
+   dégât et **Simuler le dégât**, ou tirez-lui simplement dessus avec une arme.
+6. Avec le sac en main, **clic gauche sur le mannequin** : la fiche s'ouvre (bilan, gestes, pharmacie,
+   scope / défibrillateur, échographie, journal).
+7. Pour l'imagerie d'hôpital, posez une *Radiographie*, un *Scanner*, une *IRM* ou un *Bloc opératoire*
+   (menu Q > Entités > Medic Mod) à côté du mannequin, puis appuyez sur Utiliser (E) sur l'appareil.
+8. Pour ressentir les effets du blessé, ne visez rien et cliquez **Infliger** : la blessure vous vise vous-même.
+9. `medic_etat` dans la console affiche tout l'état interne de la cible (blessures cachées, complications
+   programmées, causes réversibles d'un arrêt).
+
+Les mannequins se comportent comme des joueurs côté soins (blessures, constantes, arrêt, mort), mais
+restent toujours au sol et n'ont pas d'effets d'écran.
+
 ## Ce que fait l'addon
 
 ### Blessures
@@ -87,7 +109,7 @@ MEDIC.Config.BalleTeteMortelle = "toutes"
 
 ## Commandes admin (console)
 `medic_soigner [joueur]`, `medic_blesser <blessure> [zone] [G|D] [joueur]`, `medic_acr <FV|TVSP|AESP|ASYSTOLIE> [joueur]`,
-`medic_etat [joueur]` (état interne détaillé), `medic_blessures` (liste des identifiants).
+`medic_etat [joueur]` (état interne détaillé), `medic_blessures` (liste des identifiants), `medic_test` (banc de test).
 Sans joueur, la commande vise le joueur regardé, sinon vous-même.
 
 ## Hooks pour les développeurs

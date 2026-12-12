@@ -68,6 +68,13 @@ hook.Add("EntityTakeDamage", "MEDIC_Blessures", function(ent, dmg)
     if mult ~= 1 then dmg:ScaleDamage(mult) end
     return
   end
+  -- mannequin de test
+  if MEDIC.EstMannequin(ent) then
+    if not MEDIC.EnVie(ent) then return end
+    if dmg:IsDamageType(DMG_CRUSH) and dmg:GetDamage() < 25 and not ent.MedicDegatForce then return end
+    blesser(ent, ent, dmg)
+    return
+  end
   -- ragdoll d'un joueur inconscient : les dégâts touchent le joueur
   local ply = ent.MedicProprio
   if IsValid(ply) and ply:IsPlayer() and ply:Alive() then

@@ -99,6 +99,8 @@ C.IRMMetalAccident = false        -- true : forcer une IRM avec métal aggrave l
 C.ImagerieCooldown = 5
 C.ImagerieEchelleDelais = 1.0     -- 0.25 = examens 4x plus rapides
 -- Modèles des appareils (accessoires HL2 par défaut, remplaçables)
+-- Modèle des mannequins de test
+C.ModeleMannequin = "models/player/group01/male_07.mdl"
 C.Modeles = {
   medic_radio   = "models/props_lab/reciever_cart.mdl",
   medic_scanner = "models/props_wasteland/laundry_washer001a.mdl",

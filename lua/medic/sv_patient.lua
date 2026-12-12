@@ -26,6 +26,18 @@ function MEDIC.NouvelEtat()
   }
 end
 
+MEDIC.Mannequins = MEDIC.Mannequins or {}
+function MEDIC.Patients()
+  local out = {}
+  for _, p in ipairs(player.GetAll()) do out[#out + 1] = p end
+  for i = #MEDIC.Mannequins, 1, -1 do
+    local m = MEDIC.Mannequins[i]
+    if IsValid(m) then out[#out + 1] = m else table.remove(MEDIC.Mannequins, i) end
+  end
+  return out
+end
+function MEDIC.IdPatient(e) return e:IsPlayer() and e:UserID() or (100000 + e:EntIndex()) end
+
 function MEDIC.Etat(ply)
   if not ply.Medic then ply.Medic = MEDIC.NouvelEtat() end
   return ply.Medic
@@ -44,7 +56,7 @@ end
 -- Notification au blessé (ressenti)
 util.AddNetworkString("MEDIC_Ressenti")
 function MEDIC.Ressenti(ply, cle, ...)
-  if not C.Notifications or not IsValid(ply) then return end
+  if not C.Notifications or not IsValid(ply) or not ply:IsPlayer() then return end
   net.Start("MEDIC_Ressenti")
   net.WriteString(MEDIC.L(cle, ...))
   net.Send(ply)
@@ -85,7 +97,7 @@ end
      Renvoie l'instance (nouvelle ou existante renforcée). ]]
 function MEDIC.AjouterBlessure(ply, r)
   local B = D.blessures[r.blessure]
-  if not B or not IsValid(ply) or not ply:Alive() then return end
+  if not B or not MEDIC.EnVie(ply) then return end
   local P = MEDIC.Etat(ply)
   local now = CurTime()
   P.t_trauma = P.t_trauma or now
@@ -105,7 +117,7 @@ function MEDIC.AjouterBlessure(ply, r)
 
   P.uid = P.uid + 1
   local inst = {
-    uid = ply:UserID() * 10000 + P.uid, blessure = r.blessure, zone = r.zone or "global", cote = r.cote,
+    uid = MEDIC.IdPatient(ply) * 10000 + P.uid, blessure = r.blessure, zone = r.zone or "global", cote = r.cote,
     mecanisme = r.mecanisme, t = now, degats = r.degats or 0, k = 1, perte_int_ml = 0,
     traitements = {}, pending = {}, img = {}, gueri = false, parent = r.parent,
   }
@@ -145,6 +157,13 @@ end
 
 -- Soin complet (admin, respawn)
 function MEDIC.Reinitialiser(ply)
+  if not ply:IsPlayer() then
+    ply.Medic = MEDIC.NouvelEtat()
+    ply:SetNWBool("MedicMort", false)
+    ply:SetNWBool("MedicACR", false)
+    ply:SetColor(Color(255, 255, 255))
+    return
+  end
   if IsValid(ply.MedicRag) then MEDIC.Relever(ply, true) end
   ply.Medic = MEDIC.NouvelEtat()
   ply.MedicAction = nil

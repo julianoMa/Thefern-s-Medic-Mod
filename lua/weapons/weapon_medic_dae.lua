@@ -28,7 +28,7 @@ function SWEP:Cible()
   local owner = self:GetOwner()
   local tr = util.TraceLine({ start = owner:GetShootPos(), endpos = owner:GetShootPos() + owner:GetAimVector() * MEDIC.Config.DistanceSoin, filter = owner })
   local e = tr.Entity
-  if IsValid(e) and (e:IsPlayer() or IsValid(e:GetNWEntity("MedicProprio"))) then return e end
+  if IsValid(MEDIC.PatientDe(e)) then return e end
 end
 
 function SWEP:PrimaryAttack()

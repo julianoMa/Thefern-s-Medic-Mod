@@ -7,7 +7,8 @@ MEDIC = MEDIC or {}
 local C = MEDIC.Config
 
 function MEDIC.PosPatient(ply)
-  if IsValid(ply.MedicRag) then return ply.MedicRag:GetPos() end
+  local corps = MEDIC.CorpsDe(ply)
+  if IsValid(corps) then return corps:GetPos() end
   return ply:GetPos()
 end
 
@@ -91,16 +92,16 @@ end
 function MEDIC.BasculerTransport(patient, soignant)
   local P = MEDIC.Etat(patient)
   if P.transport == soignant then P.transport = nil
-  elseif IsValid(patient.MedicRag) then P.transport = soignant end
+  elseif IsValid(MEDIC.CorpsDe(patient)) then P.transport = soignant end
   MEDIC.Modifie(P)
 end
 
 hook.Add("Think", "MEDIC_Transport", function()
-  for _, ply in ipairs(player.GetAll()) do
+  for _, ply in ipairs(MEDIC.Patients()) do
     local P = ply.Medic
     local s = P and P.transport
     if s then
-      local rag = ply.MedicRag
+      local rag = MEDIC.CorpsDe(ply)
       if not IsValid(s) or not s:Alive() or not IsValid(rag) or s:GetPos():Distance(rag:GetPos()) > 250 then
         P.transport = nil
         MEDIC.Modifie(P)

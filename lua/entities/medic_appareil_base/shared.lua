@@ -30,7 +30,7 @@ if SERVER then
     local patients, vus = {}, {}
     for _, e in ipairs(ents.FindInSphere(self:GetPos(), MEDIC.Config.DistanceAppareil)) do
       local p = MEDIC.PatientDe(e)
-      if IsValid(p) and p:Alive() and not vus[p] then vus[p] = true patients[#patients + 1] = p end
+      if MEDIC.EnVie(p) and not vus[p] then vus[p] = true patients[#patients + 1] = p end
     end
     net.Start("MEDIC_Appareil")
     net.WriteEntity(self)
