@@ -314,6 +314,7 @@ function MEDIC.AppliquerGeste(patient, tx, zone, cote, soignant)
     MEDIC.Message(soignant, err)
     MEDIC.Journal(patient, L("j_echec", texteGeste(tx, zone, cote)), soignant)
     if tx == "iot" then P.vit.spo2 = math.max(40, P.vit.spo2 - 6) end
+    hook.Run("MEDIC_GesteEchoue", soignant, patient, tx, err)
     return
   end
   local now = CurTime()
@@ -390,7 +391,7 @@ function MEDIC.Administrer(patient, id, presIdx, voie, soignant)
   if voie == "INH" and V.fr <= 2 and not P.ventile then MEDIC.Message(soignant, "err_inh") return end
 
   local now = CurTime()
-  local txt = MEDIC.NomTraitement(id) .. " : " .. pres.label .. " [" .. voie .. "]"
+  local txt = MEDIC.NomTraitement(id) .. " : " .. MEDIC.LabelPres(id, presIdx) .. " [" .. voie .. "]"
   MEDIC.Journal(patient, txt, soignant)
   -- sans circulation, rien ne passe hors IV / IO
   if P.acr and not abord then return end
@@ -481,6 +482,7 @@ function MEDIC.Examiner(patient, ex, soignant)
   local function add(s) lignes[#lignes + 1] = s end
   local pouls = MEDIC.Rythmes[V.rythme] and MEDIC.Rythmes[V.rythme].pouls and not P.acr
   local titre = L("ex_" .. (ex:match("^zone_") and "zone" or ex))
+  hook.Run("MEDIC_Examen", soignant, patient, ex)
 
   if ex == "conscience" then
     local g = math.Round(V.gcs)

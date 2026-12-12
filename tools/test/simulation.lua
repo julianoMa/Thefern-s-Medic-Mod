@@ -40,6 +40,7 @@ function math.Round(x, d) local m = 10 ^ (d or 0) return math.floor(x * m + 0.5)
 function string.Trim(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
 function string.Replace(s, a, b) return (s:gsub(a:gsub("%p", "%%%0"), (b:gsub("%%", "%%%%")))) end
 function table.HasValue(t, v) for _, x in pairs(t) do if x == v then return true end end return false end
+function table.KeyFromValue(t, v) for k, x in pairs(t) do if x == v then return k end end end
 function table.Copy(t) local o = {} for k, v in pairs(t) do o[k] = type(v) == "table" and table.Copy(v) or v end return o end
 function Lerp(t, a, b) return a + (b - a) * t end
 
@@ -428,5 +429,25 @@ avancer(60)
 local sMauvais = MEDIC.Etat(m2).acr.souffrance - sBon
 verifier(sMauvais > (sBon * 2), string.format("massage sans rythme moins efficace (souffrance %.0f vs %.0f sur 60 s)", sMauvais, sBon))
 QTEAuto = true
+
+------------------------------------------------------------------------
+print("\n== Scénario 11 : débriefing")
+local d1 = MEDIC.CalculerDebrief(b2, "encours")
+verifier(d1 and d1.score >= 0 and d1.score <= 100 and #d1.ev > 0, "débriefing calculé (score " .. tostring(d1 and d1.score) .. ", " .. tostring(d1 and #d1.ev) .. " événements)")
+for _, l in ipairs(d1 and d1.lignes or {}) do print(string.format("      %+d  %s", l.p, l.txt)) end
+local d2 = MEDIC.CalculerDebrief(m2, "encours")
+local aMce = false
+for _, k in ipairs(d2 and d2.kpis or {}) do if k.k == "db_kpi_mce" and k.v then aMce = true end end
+verifier(aMce, "le débriefing d'un arrêt mesure le délai du premier MCE")
+------------------------------------------------------------------------
+print("\n== Scénario 12 : présets et anglais")
+MEDIC.AppliquerReglages(MEDIC.Presets.arcade)
+verifier(MEDIC.Config.QTEDifficulte == 0.7 and MEDIC.Config.EchelleSaignement == 0.5, "le préset Arcade s'applique")
+MEDIC.AppliquerReglages({ QTEDifficulte = 99, Langue = "xx", QTE = "true" })
+verifier(MEDIC.Config.QTEDifficulte == 2.5 and MEDIC.Config.Langue ~= "xx" and MEDIC.Config.QTE == true, "les valeurs hors limites sont corrigées")
+MEDIC.AppliquerReglages(MEDIC.Presets.realiste)
+MEDIC.Config.Langue = "en"
+verifier(MEDIC.LabelPres("adrenaline", 2) == "0.5 mg IM (anaphylaxis)" and MEDIC.L("db_titre") == "Debriefing", "textes anglais des médicaments et de l'interface")
+MEDIC.Config.Langue = "fr"
 print(string.format("\nVérifications : %d, échecs : %d, erreurs Lua : %d", verifs, echecs, ERREURS or 0))
 os.exit((echecs == 0 and (ERREURS or 0) == 0) and 0 or 1)

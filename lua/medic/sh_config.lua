@@ -80,6 +80,12 @@ C.QTEDifficulte = 1
 C.QTEEchecsMax = 3
 -- Les gestes continus (MCE, BAVU, compression) sont efficaces selon le rythme du soignant.
 C.QTERythme = true
+-- Débriefing envoyé aux soignants à la fin d'une intervention (décès, bloc, soin complet).
+C.Debriefing = true
+-- Le blessé (joueur) reçoit aussi le débriefing.
+C.DebriefVictime = false
+-- Sensibilité du viseur pendant la roue et les QTE.
+C.SensibiliteSouris = 1
 -- Durée des gestes (secondes). Non listé = 5 s.
 C.DureeGestes = {
   compression_manuelle = 2, pansement_compressif = 10, pansement_hemostatique = 15, garrot = 8,

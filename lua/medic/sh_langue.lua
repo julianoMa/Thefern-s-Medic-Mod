@@ -59,3 +59,27 @@ function MEDIC.NomZone(zone, cote)
   if cote == "G" then s = s .. " " .. MEDIC.L("cote_G") elseif cote == "D" then s = s .. " " .. MEDIC.L("cote_D") end
   return s
 end
+
+-- Médicaments : textes traduits (repli sur le français des données)
+local function pharma(id)
+  local L = langue()
+  return L.pharma and L.pharma[id]
+end
+function MEDIC.LabelPres(id, i)
+  local T = pharma(id)
+  if T and T.p and T.p[i] then return T.p[i] end
+  local M = MEDIC.Pharmaco and MEDIC.Pharmaco[id]
+  return M and M.presentations[i] and M.presentations[i].label or id
+end
+function MEDIC.IndicMedoc(id)
+  local T = pharma(id)
+  if T and T.indic then return T.indic end
+  local M = MEDIC.Pharmaco and MEDIC.Pharmaco[id]
+  return M and M.indic or ""
+end
+function MEDIC.CIMedoc(id)
+  local T = pharma(id)
+  if T and T.ci then return T.ci end
+  local M = MEDIC.Pharmaco and MEDIC.Pharmaco[id]
+  return M and M.ci
+end

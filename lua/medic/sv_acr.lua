@@ -225,6 +225,7 @@ function MEDIC.DefibChoc(ply, soignant)
   if (F.charge or 0) <= 0 then return end
   local J = F.charge
   F.charge = 0
+  hook.Run("MEDIC_Choc", soignant, ply, J, (MEDIC.Rythmes[P.vit.rythme] or {}).choquable == true)
   F.analyse = nil
   F.message = "defib_choc_delivre"
   local A = P.acr

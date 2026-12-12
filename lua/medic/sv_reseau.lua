@@ -148,3 +148,51 @@ hook.Add("Think", "MEDIC_Reseau", function()
     end
   end
 end)
+
+---------------------------------------------------------------------------
+-- Ce que tout le monde voit sur le patient (props, scope posé), 1 fois / s
+--   MedicProps : "tx:zone:cote;..."  dispositifs, "~tx" gestes continus,
+--                "!zone:cote:n" saignements extérieurs, "+id" perfusions en cours
+--   MedicVit   : "fc|spo2|rythme|tas|tad|etco2|capno|mce|fr" si un scope ou des électrodes sont posés
+---------------------------------------------------------------------------
+local function propsDe(P)
+  local t = {}
+  for _, d in pairs(P.dispositifs) do t[#t + 1] = d.tx .. ":" .. (d.zone or "") .. ":" .. (d.cote or "") end
+  for _, c in pairs(P.continus) do t[#t + 1] = "~" .. c.tx .. ":" .. (c.zone or "") .. ":" .. (c.cote or "") end
+  for _, inst in ipairs(P.blessures) do
+    if MEDIC.EstActive(P, inst) and inst.saigne and inst.zone ~= "global" then
+      local B = D.blessures[inst.blessure]
+      local deb = B.saignement * (inst.mods and inst.mods.ext or 1)
+      if deb > 0 then t[#t + 1] = "!" .. inst.zone .. ":" .. (inst.cote or "") .. ":" .. (deb >= 150 and 3 or deb >= 50 and 2 or 1) end
+    end
+  end
+  for _, d in ipairs(P.doses) do
+    local M = MEDIC.Pharmaco[d.id]
+    if M and (M.volume and (d.reste or 0) > 0 or (M.perfusion and not d.arret)) then t[#t + 1] = "+" .. d.id end
+  end
+  table.sort(t)
+  return table.concat(t, ";")
+end
+
+local function vitDe(P)
+  local scope = MEDIC.ADispositif(P, "scope") ~= nil
+  local elec = MEDIC.ADispositif(P, "electrodes_defib") ~= nil
+  if not (scope or elec) then return "" end
+  local V = P.vit
+  local R = MEDIC.Rythmes[V.rythme] or {}
+  local spo2 = (scope and R.pouls and not P.acr and V.perf > 0.1) and math.Round(V.spo2) or -1
+  local pni = P.pni or {}
+  return string.format("%d|%d|%s|%d|%d|%d|%d|%d|%d", math.Round(V.fc), spo2, V.rythme or "RS", pni.tas or -1, pni.tad or -1,
+    math.Round(V.etco2 or 0), MEDIC.ADispositif(P, "capno") and 1 or 0, MEDIC.MCEActif(P) and 1 or 0, math.Round(V.fr or 0))
+end
+
+timer.Create("MEDIC_Visible", 1, 0, function()
+  for _, p in ipairs(MEDIC.Patients()) do
+    local P = p.Medic
+    if P then
+      local props, vit = propsDe(P), vitDe(P)
+      if p:GetNWString("MedicProps", "") ~= props then p:SetNWString("MedicProps", props) end
+      if p:GetNWString("MedicVit", "") ~= vit then p:SetNWString("MedicVit", vit) end
+    end
+  end
+end)

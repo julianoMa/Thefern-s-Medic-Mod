@@ -157,6 +157,7 @@ end
 
 -- Soin complet (admin, respawn)
 function MEDIC.Reinitialiser(ply)
+  hook.Run("MEDIC_AvantReinit", ply)
   if not ply:IsPlayer() then
     ply.Medic = MEDIC.NouvelEtat()
     ply:SetNWBool("MedicMort", false)

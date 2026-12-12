@@ -357,21 +357,21 @@ local function ongletMedicaments(parent, patient)
     carte.Paint = function(_, w, h)
       draw.RoundedBox(6, 0, 0, w, h, COUL.panneau)
       draw.SimpleText(MEDIC.NomTraitement(id), "MedicMoyen", 10, 6, COUL.texte)
-      draw.SimpleText(M.indic or "", "MedicPetit", 10, 34, COUL.gris)
+      draw.SimpleText(MEDIC.IndicMedoc(id), "MedicPetit", 10, 34, COUL.gris)
     end
-    if M.ci then carte:SetTooltip(M.ci) end
+    if MEDIC.CIMedoc(id) then carte:SetTooltip(MEDIC.CIMedoc(id)) end
     local g = vgui.Create("DIconLayout", carte)
     g:SetPos(10, 56) g:SetSpaceX(6) g:SetSpaceY(6)
     carte.PerformLayout = function(self, w) g:SetWide(w - 20) end
     for i, pr in ipairs(M.presentations) do
       for _, v in ipairs(pr.voies) do
-        local lib = pr.label:gsub("%s*%(.-%)", "")
+        local lib = MEDIC.LabelPres(id, i):gsub("%s*%(.-%)", "")
         local b = g:Add(bouton(nil, lib .. "  " .. v, function()
           MEDIC.Action(MEDIC.ACT.MEDOC, patient, function()
             net.WriteUInt(MEDIC.MedicamentIdx[id], 6) net.WriteUInt(i, 4) net.WriteUInt(MEDIC.VoieIdx[v], 4)
           end)
         end, 250, 34))
-        b:SetTooltip(pr.label)
+        b:SetTooltip(MEDIC.LabelPres(id, i))
         b.Think = function(self)
           local besoin = MEDIC.VoiesVasculaires[v]
           local ok = peut(id) and not occupe()

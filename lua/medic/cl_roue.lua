@@ -152,6 +152,7 @@ local function examen(patient, id) MEDIC.Action(MEDIC.ACT.EXAMEN, patient, funct
 MEDIC.EnvoyerGeste, MEDIC.EnvoyerRetrait = envoyerGeste, retirer
 
 local function note(id)
+  if (C.Langue or "fr") ~= "fr" then return nil end -- notes des données en français seulement
   local t = MEDIC.Data.traitements[id]
   return t and t.note ~= "" and t.note or nil
 end
@@ -197,11 +198,11 @@ ROUES.zone = function(p, a)
 end
 
 local CAT_MEDOCS = {
-  { "cat_acr", { "adrenaline", "amiodarone", "atropine", "calcium", "bicarbonate", "noradrenaline" } },
-  { "cat_douleur", { "morphine", "ketamine", "paracetamol", "meopa" } },
-  { "cat_iot", { "etomidate", "suxamethonium", "midazolam", "ketamine" } },
-  { "cat_antidotes", { "naloxone", "flumazenil", "atropine", "pralidoxime", "hydroxocobalamine" } },
-  { "cat_remplissage", { "remplissage", "transfusion", "acide_tranexamique" } },
+  { "medcat_acr", { "adrenaline", "amiodarone", "atropine", "calcium", "bicarbonate", "noradrenaline" } },
+  { "medcat_douleur", { "morphine", "ketamine", "paracetamol", "meopa" } },
+  { "medcat_iot", { "etomidate", "suxamethonium", "midazolam", "ketamine" } },
+  { "medcat_antidotes", { "naloxone", "flumazenil", "atropine", "pralidoxime", "hydroxocobalamine" } },
+  { "medcat_remplissage", { "remplissage", "transfusion", "acide_tranexamique" } },
 }
 
 ROUES.doses = function(p, a)
@@ -211,7 +212,7 @@ ROUES.doses = function(p, a)
   for i, pr in ipairs(M.presentations) do
     for _, v in ipairs(pr.voies) do
       local besoin = MEDIC.VoiesVasculaires[v] and not abord
-      items[#items + 1] = { t = pr.label:gsub("%s*%(.-%)", ""), d = v, off = besoin, desc = besoin and L("abord_aucun") or pr.label,
+      items[#items + 1] = { t = MEDIC.LabelPres(a.medoc, i):gsub("%s*%(.-%)", ""), d = v, off = besoin, desc = besoin and L("abord_aucun") or MEDIC.LabelPres(a.medoc, i),
         fn = function()
           MEDIC.Action(MEDIC.ACT.MEDOC, p, function()
             net.WriteUInt(MEDIC.MedicamentIdx[a.medoc], 6) net.WriteUInt(i, 4) net.WriteUInt(MEDIC.VoieIdx[v], 4)
@@ -223,8 +224,7 @@ ROUES.doses = function(p, a)
 end
 
 local function itemMedoc(p, id)
-  local M = MEDIC.Pharmaco[id]
-  return { t = MEDIC.NomTraitement(id), d = "›", desc = M.indic, sous = "doses", args = { medoc = id } }
+  return { t = MEDIC.NomTraitement(id), d = "›", desc = MEDIC.IndicMedoc(id), sous = "doses", args = { medoc = id } }
 end
 
 ROUES.medocsCat = function(p, a)
@@ -244,7 +244,7 @@ ROUES.medocs = function(p)
   local autres = {}
   for _, id in ipairs(MEDIC.MedicamentIds) do if not vus[id] and peut(id) then autres[#autres + 1] = id end end
   table.sort(autres)
-  if #autres > 0 then items[#items + 1] = { t = L("cat_divers"), d = "›", sous = "medocsCat", args = { liste = autres } } end
+  if #autres > 0 then items[#items + 1] = { t = L("medcat_divers"), d = "›", sous = "medocsCat", args = { liste = autres } } end
   local abord = abordPose(p)
   items.info = abord and L("abord_ok", MEDIC.NomTraitement(abord)) or L("abord_aucun")
   return items
@@ -320,6 +320,7 @@ ROUES.patient = function(p)
   if not soi then items[#items + 1] = { t = L("flot_moniteur"), d = "›", sous = "moniteur" } end
   if not soi and peut("echo") then items[#items + 1] = { t = L("flot_echo"), d = "›", sous = "echo" } end
   items[#items + 1] = { t = L("flot_dossier"), style = "bleu", fn = function() MEDIC.OuvrirDossier(p) end }
+  if not soi then items[#items + 1] = { t = L("db_titre"), desc = L("db_desc"), fn = function() RunConsoleCommand("medic_debrief") end } end
   if not soi then items[#items + 1] = { t = L("transporter"), fn = function() MEDIC.Action(MEDIC.ACT.TRANSPORT, p) end } end
   return items
 end
