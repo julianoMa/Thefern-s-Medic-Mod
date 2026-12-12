@@ -1,0 +1,6 @@
+{
+  "title": "Thefern's Medic Mod",
+  "type": "tool",
+  "tags": ["roleplay", "realism"],
+  "ignore": ["tools/*", "*.md", ".git*", "*.py", "*.json.bak"]
+}

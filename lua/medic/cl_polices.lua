@@ -1,0 +1,7 @@
+surface.CreateFont("MedicPetit", { font = "Roboto", size = 15, weight = 500, extended = true })
+surface.CreateFont("MedicNormal", { font = "Roboto", size = 18, weight = 500, extended = true })
+surface.CreateFont("MedicMoyen", { font = "Roboto", size = 22, weight = 700, extended = true })
+surface.CreateFont("MedicGrand", { font = "Roboto Condensed", size = 46, weight = 700, extended = true })
+surface.CreateFont("MedicTresGrand", { font = "Roboto Condensed", size = 64, weight = 700, extended = true })
+surface.CreateFont("MedicTitre", { font = "Roboto", size = 26, weight = 800, extended = true })
+surface.CreateFont("MedicMono", { font = "Consolas", size = 16, weight = 500, extended = true })
